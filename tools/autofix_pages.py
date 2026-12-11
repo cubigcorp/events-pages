@@ -36,12 +36,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://events.cubig.ai/"
 GA = """<!-- ⑤ 추적 코드 (GA4, 마케팅팀 관리 — 직접 수정·삭제하지 마세요) -->
 <script>
+if (navigator.webdriver) window['ga-disable-G-8MRD9BZ1VJ'] = true; // 자동화 브라우저(크롤러·테스트 도구)는 GA4로 보내지 않음
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8MRD9BZ1VJ');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8MRD9BZ1VJ"></script>"""
+GA_BLOCK_LINE = "if (navigator.webdriver) window['ga-disable-G-8MRD9BZ1VJ'] = true; // 자동화 브라우저(크롤러·테스트 도구)는 GA4로 보내지 않음\n"
 ASSETS = [
     ("/assets/site/cubig-site.css", '<link rel="stylesheet" href="/assets/site/cubig-site.css">'),
     ("/assets/site/ev-site.css", '<link rel="stylesheet" href="/assets/site/ev-site.css">'),
@@ -118,6 +120,14 @@ def fix_head(h, e, rel_page, ko, done):
         h = add_to_head(h, ICONS, True); done.append("아이콘")
     if "googletagmanager.com/gtag/js?id=G-8MRD9BZ1VJ" not in head:
         h = add_to_head(h, "\n" + GA + "\n", True); done.append("GA4 ⑤ 추적 코드")
+    elif "ga-disable-G-8MRD9BZ1VJ" not in h[: head_end(h) or 0]:
+        # 예전 ⑤ 블록(자동화 브라우저 차단 줄 없음) → GA4 설정 줄이 있는 <script> 첫머리에 한 줄 추가
+        i = h.find("gtag('config', 'G-8MRD9BZ1VJ')")
+        j = h.rfind("<script>", 0, i) if i >= 0 else -1
+        if j >= 0:
+            k = j + len("<script>") + (1 if h[j + len("<script>"):j + len("<script>") + 1] == "\n" else 0)
+            h = h[:k] + GA_BLOCK_LINE + h[k:]
+            done.append("GA4 자동화 브라우저 차단 줄")
     miss = [tag for src, tag in ASSETS if src not in h[: head_end(h) or 0]]
     for tag in miss:
         h = add_to_head(h, tag)
