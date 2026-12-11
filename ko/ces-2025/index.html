@@ -25,6 +25,7 @@
 
 <!-- ⑤ 추적 코드 (GA4, 마케팅팀 관리 — 직접 수정·삭제하지 마세요) -->
 <script>
+if (navigator.webdriver) window['ga-disable-G-8MRD9BZ1VJ'] = true; // 자동화 브라우저(크롤러·테스트 도구)는 GA4로 보내지 않음
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());

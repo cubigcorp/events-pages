@@ -130,6 +130,8 @@ def check_html(p, sitemap):
             err(r, f"⑤ 추적 코드: GA4 불러오는 줄(<script async src=\"https://www.{GA_LOADER}\">)이 없습니다. 템플릿 ⑤ 블록을 그대로 넣어 주세요.")
         if not GA_CONFIG.search(head):
             err(r, f"⑤ 추적 코드: gtag('config', '{GA_ID}') 줄이 없습니다. 템플릿 ⑤ 블록을 그대로 넣어 주세요.")
+        if GA_LOADER in head and f"ga-disable-{GA_ID}" not in head:
+            err(r, f"⑤ 추적 코드: 자동화 브라우저 차단 줄(ga-disable-{GA_ID})이 없습니다. 템플릿 ⑤ 블록을 그대로 넣어 주세요(자동 정리가 넣어 줍니다).")
     for pat, name in OTHER_TRACKING:
         if pat.search(html):
             err(r, f"{name}이(가) 들어 있습니다. 추적 코드는 ⑤ GA4만 씁니다(추가가 필요하면 PR에 요청).")
