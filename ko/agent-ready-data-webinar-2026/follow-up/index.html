@@ -362,13 +362,18 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
   .fu .recap, .fu .request, .fu .check-head, .fu .check-body, .fu .learn-vis, .fu .press-txt { padding: 18px; }
   .fu .vplay { width: 60px; height: 60px; }
 }
+/* v3.4 (2026-12-14) 첫 화면 오른쪽 = Syntitan 소개서 표지(현세 B안). 표지가 16:9라 공용 16:10 틀에서 좌우가 잘리지 않게 비율을 이미지에 맞춤 */
+.d-hero__ph.fu-cover { aspect-ratio: 16 / 9; background: #120f1e; }
+.d-hero__ph.fu-cover img { object-fit: contain; }
+/* 태블릿에서 공용 틀은 사진을 글 위로 올리지만, 이 페이지는 감사 문구·버튼이 먼저 보이게 글 다음에 둠 */
+.d-hero__in .d-hero__ph.fu-cover { order: 1; }
 </style>
 </head>
 <body data-strip="off" data-cta="#request" data-cta-label="업무 검토 요청하기">
 <main>
 <section class="d-hero">
 <div class="wrap">
-<div class="d-hero__in is-solo">
+<div class="d-hero__in">
 <div class="d-hero__txt">
 <nav aria-label="이동 경로" class="crumb"><a href="https://cubig.ai/ko/events/">행사</a><span>›</span><a href="/ko/agent-ready-data-webinar-2026/">Agent-Ready Data 웨비나 2027</a><span>›</span><span>후속 안내</span></nav>
 <div class="tg">전자신문 웨비나 · 큐빅 세션 보신 분께</div>
@@ -377,6 +382,7 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
 <div class="d-acts"><a class="d-btn" href="#request">우리 업무 한 건 검토 요청하기 ↓</a><a class="d-go" href="#try">오늘 본 사례 다시 보기 <i aria-hidden="true">↓</i></a></div>
 <p class="fu-sub">원본 파일은 지금 보내지 않으셔도 됩니다</p>
 </div>
+<a class="d-hero__ph fu-cover" href="#deck" aria-label="Syntitan 소개서 보기"><img src="syntitan/01.webp" alt="Syntitan 소개서 표지: AI에 쓸 데이터를 준비하고, AI 결과가 업무 기준에 맞는지 확인합니다" width="2880" height="1620" fetchpriority="high"></a>
 </div>
 </div>
 </section>
@@ -480,7 +486,7 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
     </div>
   </section>
 
-  <details class="fold" open>
+  <details class="fold" id="deck" open>
   <summary>Syntitan 소개서</summary>
   <section class="deck" aria-label="Syntitan 소개서">
     <div class="deck-head">
