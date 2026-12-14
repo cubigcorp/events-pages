@@ -319,22 +319,64 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
 .d-hero .fu-sub { margin-top: 10px; font-size: 14px; color: var(--h-mute, #6b6b76); }
 @media (max-width: 600px) { .fu { gap: 36px; padding: 36px 0 64px; } .fu .request .acts > * { flex: 1 1 100%; } }
 
+
+/* v3.3 (2026-12-14) 현세의 눈·design-eye 검수 반영(문구·요소 삭제 없이 겉모습만): 같은 페이지 이동 도착 위치, 영상 재생 전 막대 숨김, 첫 화면 글만, 버튼 44px 한 단계, 소제목 굵기 500, 라벨 알약 → 글자 라벨, 손톱 선 제거, 질문 보기 폭 고정, 흐린 글자 대비, 줄바꿈, 카드 여백·모서리, 썸네일 한 줄 */
+.fu [id], .fu .request { scroll-margin-top: 136px; }
+.fu { --sub: #6b6b76; }
+.fu p, .fu li { text-wrap: pretty; }
+.d-hero .with { text-wrap: balance; }
+/* 영상: 재생 전엔 브라우저 막대 없이 가운데 재생 버튼, 누르면 막대 표시 */
+.fu .vwrap { position: relative; }
+.fu .vplay { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 50%; border: 0; background: rgba(28,28,28,.82); cursor: pointer; display: grid; place-items: center; box-shadow: 0 8px 24px -8px rgba(22,22,26,.45); }
+.fu .vplay i { width: 0; height: 0; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; margin-left: 5px; }
+.fu .vplay:hover { background: #000; }
+.fu .vplay[hidden] { display: none; }
+/* 버튼 한 단계(공용 .d-btn과 같은 44px·15px·500·6px) */
+.fu .cta, .fu .ghost { min-height: 44px; padding: 0 20px; font-size: 15px; font-weight: 500; border-radius: 6px; line-height: 1.3; }
+.fu .ghost { border-color: var(--line); }
+.fu .chev { min-height: 36px; min-width: 104px; justify-content: center; padding: 0 14px; font-weight: 500; background: #fff; color: var(--ink); border: 1px solid var(--line); }
+/* 제목 굵기 = 공용 틀과 같은 500, 위계는 크기로 */
+.fu .sec-t, .fu .press-t, .fu .check-t, .fu .learn-h { font-weight: 500; }
+/* 라벨 알약 → 글자 라벨(문구는 그대로) */
+.fu .sec-k { background: none; padding: 0; border-radius: 0; font-size: 13px; color: var(--purple-ink); }
+/* 손톱 선 제거 */
+.fu .last, .fu .judge { border-left: 0; border: 1px solid #dcd5f6; border-radius: 10px; }
+/* 카드 안쪽 여백 24(모바일 18)·모서리 16·테두리 한 색 */
+.fu .recap, .fu .request, .fu .check, .fu .press, .fu .demo-video, .fu .viewer { border-radius: 16px; }
+.fu .recap { border-color: var(--line); padding: 24px; }
+.fu .request { padding: 24px; }
+.fu .check-head { padding: 24px; }
+.fu .check-body { padding: 24px; }
+.fu .learn-vis { padding: 24px; }
+.fu .press-txt { padding: 24px; }
+/* 펼친 질문: 넓은 화면에서는 예시 | 다섯 문항 두 칸 */
+@media (min-width: 1024px) {
+  .fu #check-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 40px; align-items: start; }
+  .fu #check-text > .guide, .fu #check-text > .last { grid-column: 1 / -1; }
+  .fu #check-text > .example, .fu #check-text > .fu-note { grid-column: 1; }
+  .fu #check-text > .qs { grid-column: 2; grid-row: 2 / span 2; margin-top: 0 !important; }
+}
+/* 소개서 썸네일: 태블릿·PC에서 9장 한 줄 */
+@media (min-width: 601px) { .fu .thumb { width: calc((100% - 64px) / 9); } }
+@media (max-width: 600px) {
+  .fu .recap, .fu .request, .fu .check-head, .fu .check-body, .fu .learn-vis, .fu .press-txt { padding: 18px; }
+  .fu .vplay { width: 60px; height: 60px; }
+}
 </style>
 </head>
-<body data-strip="off" data-cta="https://cubig.ai/ko/events/meet/">
+<body data-strip="off" data-cta="#request" data-cta-label="업무 검토 요청하기">
 <main>
 <section class="d-hero">
 <div class="wrap">
-<div class="d-hero__in">
+<div class="d-hero__in is-solo">
 <div class="d-hero__txt">
-<nav aria-label="이동 경로" class="crumb"><a href="https://cubig.ai/ko/events/">행사</a><span>›</span><a href="/ko/agent-ready-data-webinar-2026/">Agent-Ready Data 웨비나 2027</a><span>›</span><span>세션 보신 분께</span></nav>
+<nav aria-label="이동 경로" class="crumb"><a href="https://cubig.ai/ko/events/">행사</a><span>›</span><a href="/ko/agent-ready-data-webinar-2026/">Agent-Ready Data 웨비나 2027</a><span>›</span><span>후속 안내</span></nav>
 <div class="tg">전자신문 웨비나 · 큐빅 세션 보신 분께</div>
-<h1>웨비나에 함께해 주셔서 감사합니다</h1>
+<h1>웨비나에 함께해 주셔서 <br>감사합니다</h1>
 <div class="with">오늘 보신 내용은 실제 업무에도 적용해 보실 수 있습니다.</div>
-<div class="d-acts"><a class="d-btn" href="#request">우리 업무 한 건 검토 요청하기 ↓</a><a class="d-go" href="#try">오늘 본 사례 다시 보기 <i aria-hidden="true">→</i></a></div>
+<div class="d-acts"><a class="d-btn" href="#request">우리 업무 한 건 검토 요청하기 ↓</a><a class="d-go" href="#try">오늘 본 사례 다시 보기 <i aria-hidden="true">↓</i></a></div>
 <p class="fu-sub">원본 파일은 지금 보내지 않으셔도 됩니다</p>
 </div>
-<div class="d-hero__ph"><img src="/assets/media/photos/agent-ready-data-webinar-2026/01.jpg" alt="" width="1280" height="720" fetchpriority="high"></div>
 </div>
 </div>
 </section>
@@ -342,9 +384,9 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
 <div class="fu">
   <section class="fu-sec" id="try" aria-labelledby="proof-t">
     <h2 class="sec-t" id="proof-t">오늘 본 사례 다시 보기</h2>
-    <video class="demo-video" controls muted playsinline preload="none" poster="demo-poster.jpg" aria-label="방송 7장 Syntitan 시연 영상, 소리 없음">
+    <div class="vwrap"><video class="demo-video" id="demo-video" muted playsinline preload="none" poster="demo-poster.jpg" aria-label="방송 7장 Syntitan 시연 영상, 소리 없음">
       <source src="demo.mp4" type="video/mp4">
-    </video>
+    </video><button class="vplay" id="vplay" type="button" aria-label="시연 영상 재생"><i aria-hidden="true"></i></button></div>
     <div class="recap">
       <div class="fig">
         <div class="fu-row">
@@ -388,7 +430,7 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
       <span class="sec-k">아직 업무 한 건이 정해지지 않았다면</span>
       <h2 class="press-t" id="learn-t">Syntitan으로 무엇을 할 수 있는지<br>먼저 살펴보세요</h2>
       <div class="acts">
-        <a class="cta" href="https://cubig.ai/ko/syntitan/" target="_blank" rel="noopener">Syntitan 자세히 알아보기 ↗</a>
+        <a class="ghost" href="https://cubig.ai/ko/syntitan/" target="_blank" rel="noopener">Syntitan 자세히 알아보기 ↗</a>
       </div>
     </div>
   </section>
@@ -432,7 +474,7 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
       <span class="sec-k">배호 대표 인터뷰</span>
       <h2 class="press-t">웨비나에서 다 못 한 이야기,<br>전자신문 인터뷰에서 이어집니다</h2>
       <div class="acts">
-        <a class="cta" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/" target="_blank" rel="noopener">인터뷰 요약 읽기 ↗</a>
+        <a class="ghost" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/" target="_blank" rel="noopener">인터뷰 요약 읽기 ↗</a>
         <a class="ghost" href="https://www.etnews.com/20261113000069" target="_blank" rel="noopener">전자신문 원문 ↗</a>
       </div>
     </div>
@@ -572,6 +614,15 @@ go(1);
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-cubig-lang="en"]').forEach(function (a) { a.href = '/agent-ready-data-webinar-2026/'; });
 });
+</script>
+<script>
+/* v3.3 영상: 재생 버튼을 누르면 막대를 붙이고 재생 */
+(function () {
+  var v = document.getElementById('demo-video'), b = document.getElementById('vplay');
+  if (!v || !b) return;
+  b.addEventListener('click', function () { v.controls = true; b.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+  v.addEventListener('play', function () { v.controls = true; b.hidden = true; });
+})();
 </script>
 </body>
 </html>
