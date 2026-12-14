@@ -367,6 +367,36 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
 .d-hero__ph.fu-cover img { object-fit: contain; }
 /* 태블릿에서 공용 틀은 사진을 글 위로 올리지만, 이 페이지는 감사 문구·버튼이 먼저 보이게 글 다음에 둠 */
 .d-hero__in .d-hero__ph.fu-cover { order: 1; }
+
+/* v3.5 (2026-12-14) 글자·간격 정리(현세): 문구·요소는 그대로, 크기·행간·간격만 단계로.
+   글자 8단계 = 구간 제목 28(모바일 22) · 카드 제목 22(19) · 결과 숫자 30 · 본문 16/160% · 보조 15/160% · 각주 14/150% · 라벨 13/150% · 버튼 15
+   간격 = 라벨→제목 8 · 제목→설명 12 · 설명→목록 16 · 내용→버튼 24 · 구간 제목→내용 20 · 블록 사이 48(36) · '더 보기'→카드 16 */
+.fu .sec-t, .fu .check-t { font-size: clamp(22px, 3vw, 28px); line-height: 1.25; }
+.fu .press-t, .fu .learn-h { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.35; }
+.fu .fig .fu-num { font-weight: 500; }
+.fu .recap-t, .fu .sec-p, .fu .ask li, .fu .example, .fu .qs p, .fu .last { font-size: 16px; line-height: 1.6; }
+.fu .guide, .fu .check-s { font-size: 15px; line-height: 1.6; }
+.fu .fu-note, .d-hero .fu-sub, .fu .guide .pc { font-size: 14px; line-height: 1.5; }
+.fu .sec-k, .fu .check-k, .fu .eg-tag, .fu .more-t { font-size: 13px; line-height: 1.5; }
+.fu .qs .fu-n { font-size: 16px; line-height: 1.6; }
+.fu .full { font-size: 13px; }
+/* 카드 안 간격 */
+.fu .request .sec-k + * { margin-top: -4px; }
+.fu .request .ask { margin: 4px 0 0; }
+.fu .request .acts { margin-top: 12px; }
+.fu .press-txt { gap: 8px; }
+.fu .press-txt .acts { margin-top: 16px; }
+.fu .deck-head .sec-p { margin-top: 4px; }
+.fu .fu-sec > .sec-t, .fu .deck-head { margin-bottom: 8px; }
+.fu .check-head { row-gap: 8px; }
+.fu .check-body { gap: 24px; }
+.fu #check-text { display: flex; flex-direction: column; gap: 16px; }
+.fu #check-text > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+.fu #check-text > .fu-note { margin-top: -8px !important; }
+@media (min-width: 1024px) { .fu #check-text { display: grid; row-gap: 16px; grid-template-rows: auto auto 1fr auto; } .fu #check-text > .fu-note { align-self: start; } }
+/* '더 보기'는 아래 카드에 붙임 */
+.fu .more-t { margin-bottom: -32px; }
+@media (max-width: 600px) { .fu .more-t { margin-bottom: -20px; } }
 </style>
 </head>
 <body data-strip="off" data-cta="#request" data-cta-label="업무 검토 요청하기">
