@@ -365,6 +365,17 @@ gtag('config', 'G-8MRD9BZ1VJ');
 @media (max-width:759px){
   .dt.mwc2027 .d-hero__ph .hv-logo{width:80cqw}
 }
+/* 12-17 장소 사진 칸(현세 검토): 다른 칸과 같은 격자·여백·제목 크기. PC = 글 왼쪽·사진 오른쪽, 1024 이하 = 글 위·사진 아래. 사진·문구는 그대로 */
+.mwc2027 .venue{padding-top:var(--rf-sec);padding-bottom:var(--rf-sec)}
+.mwc2027 .venue-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,64px);align-items:center}
+.mwc2027 .venue-grid>div{order:1}
+.mwc2027 .venue figure{order:2;margin:0}
+.mwc2027 .venue figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--rf-r)}
+.mwc2027 .venue figcaption{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.mwc2027 .venue figcaption a{color:inherit}
+.dt.mwc2027 .venue h2{font-size:clamp(28px,2.6vw,36px);font-weight:500;line-height:1.2;letter-spacing:-.02em;max-width:640px;margin:0}
+.mwc2027 .venue .say{margin:16px 0 0;max-width:34em}
+@media (max-width:1024px){.mwc2027 .venue-grid{grid-template-columns:1fr;gap:24px}.mwc2027 .venue figure{max-width:640px}}
 </style>
 <script type="application/ld+json" id="ev-jsonld">
 {
@@ -495,7 +506,7 @@ gtag('config', 'G-8MRD9BZ1VJ');
     <div class="wrap">
       <h2 id="talk-h">What we'll talk about at the booth.</h2>
       <p class="say">CUBIG prepares and validates enterprise data for a specific AI task, and keeps the version behind each result. Each product works on its own.</p>
-      <div class="cols"><a class="card" href="https://cubig.ai/syntitan/"><img src="/assets/media/ai-summit-ny-2026/syntitan-47ae4c.svg" alt="Syntitan"><h3>From pilot to production</h3><p>Check, prepare and validate data against your model or agent, and keep the version that met your bar.</p><div class="foot"><span class="link">Syntitan</span></div></a><a class="card" href="https://cubig.ai/llmcapsule/"><img src="/assets/media/brand/tile-llm-capsule.png" alt="LLM Capsule"><h3>Sensitive records and external LLMs</h3><p>Swap sensitive values for context-preserving stand-ins before the query, then restore the original values in the result.</p><div class="foot"><span class="link">LLM Capsule</span></div></a><a class="card" href="https://cubig.ai/dts/"><img src="/assets/media/brand/tile-dts.png" alt="DTS"><h3>Too few of the cases that matter</h3><p>Fill missing cases and adjust skewed data so the task has what it needs to learn from.</p><div class="foot"><span class="link">DTS</span></div></a></div>
+      <div class="cols"><a class="card" href="https://cubig.ai/syntitan/"><img src="/assets/media/ai-summit-ny-2026/syntitan-47ae4c.svg" alt="Syntitan"><h3>From pilot to production</h3><p>Check, prepare and validate data against your model or agent, and keep the version that met your bar.</p><div class="foot"><span class="link">Syntitan</span></div></a><a class="card" href="https://cubig.ai/llmcapsule/"><img src="/assets/media/brand/tile-llm-capsule.png" alt="LLM Capsule"><h3>Sensitive records and external LLMs</h3><p>Replace sensitive values in questions and records before the model sees them, then restore the original values in the response.</p><div class="foot"><span class="link">LLM Capsule</span></div></a><a class="card" href="https://cubig.ai/dts/"><img src="/assets/media/brand/tile-dts.png" alt="DTS"><h3>Too few of the cases that matter</h3><p>Fill missing cases and adjust skewed data so the task has what it needs to learn from.</p><div class="foot"><span class="link">DTS</span></div></a></div>
     </div>
   </section>
 

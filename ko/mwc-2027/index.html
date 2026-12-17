@@ -365,6 +365,17 @@ gtag('config', 'G-8MRD9BZ1VJ');
 @media (max-width:759px){
   .dt.mwc2027 .d-hero__ph .hv-logo{width:80cqw}
 }
+/* 12-17 장소 사진 칸(현세 검토): 다른 칸과 같은 격자·여백·제목 크기. PC = 글 왼쪽·사진 오른쪽, 1024 이하 = 글 위·사진 아래. 사진·문구는 그대로 */
+.mwc2027 .venue{padding-top:var(--rf-sec);padding-bottom:var(--rf-sec)}
+.mwc2027 .venue-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,64px);align-items:center}
+.mwc2027 .venue-grid>div{order:1}
+.mwc2027 .venue figure{order:2;margin:0}
+.mwc2027 .venue figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--rf-r)}
+.mwc2027 .venue figcaption{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.mwc2027 .venue figcaption a{color:inherit}
+.dt.mwc2027 .venue h2{font-size:clamp(28px,2.6vw,36px);font-weight:500;line-height:1.2;letter-spacing:-.02em;max-width:640px;margin:0}
+.mwc2027 .venue .say{margin:16px 0 0;max-width:34em}
+@media (max-width:1024px){.mwc2027 .venue-grid{grid-template-columns:1fr;gap:24px}.mwc2027 .venue figure{max-width:640px}}
 </style>
 <script type="application/ld+json" id="ev-jsonld">
 {
@@ -495,7 +506,7 @@ gtag('config', 'G-8MRD9BZ1VJ');
     <div class="wrap">
       <h2 id="talk-h">부스에서 나눌 이야기입니다.</h2>
       <p class="say">CUBIG은 기업 데이터를 특정 AI 업무에 맞게 준비하고 검증하며, 결과마다 사용한 버전을 남깁니다. 세 제품은 각각 독립적으로 도입할 수 있습니다.</p>
-      <div class="cols"><a class="card" href="https://cubig.ai/ko/syntitan/"><img src="/assets/media/ai-summit-ny-2026/syntitan-47ae4c.svg" alt="Syntitan"><h3>파일럿에서 운영까지</h3><p>데이터를 모델이나 Agent 기준으로 확인하고 준비하고 검증하며, 기준을 충족한 버전을 남깁니다.</p><div class="foot"><span class="link">Syntitan</span></div></a><a class="card" href="https://cubig.ai/ko/llmcapsule/"><img src="/assets/media/brand/tile-llm-capsule.png" alt="LLM Capsule"><h3>민감한 기록과 외부 LLM</h3><p>질의 전에 민감한 값을 맥락을 유지하는 대체값으로 바꾸고, 결과에서 원래 값을 복원합니다.</p><div class="foot"><span class="link">LLM Capsule</span></div></a><a class="card" href="https://cubig.ai/ko/dts/"><img src="/assets/media/brand/tile-dts.png" alt="DTS"><h3>중요한 사례가 부족할 때</h3><p>부족한 사례를 채우고 편중된 데이터를 조정해 업무가 학습할 재료를 갖추게 합니다.</p><div class="foot"><span class="link">DTS</span></div></a></div>
+      <div class="cols"><a class="card" href="https://cubig.ai/ko/syntitan/"><img src="/assets/media/ai-summit-ny-2026/syntitan-47ae4c.svg" alt="Syntitan"><h3>파일럿에서 운영까지</h3><p>데이터를 모델이나 Agent 기준으로 확인하고 준비하고 검증하며, 기준을 충족한 버전을 남깁니다.</p><div class="foot"><span class="link">Syntitan</span></div></a><a class="card" href="https://cubig.ai/ko/llmcapsule/"><img src="/assets/media/brand/tile-llm-capsule.png" alt="LLM Capsule"><h3>민감한 기록과 외부 LLM</h3><p>모델이 보기 전에 질문과 기록의 민감한 값을 바꾸고, 답에서 원래 값을 복원합니다.</p><div class="foot"><span class="link">LLM Capsule</span></div></a><a class="card" href="https://cubig.ai/ko/dts/"><img src="/assets/media/brand/tile-dts.png" alt="DTS"><h3>중요한 사례가 부족할 때</h3><p>부족한 사례를 채우고 편중된 데이터를 조정해 업무가 학습할 재료를 갖추게 합니다.</p><div class="foot"><span class="link">DTS</span></div></a></div>
     </div>
   </section>
 
