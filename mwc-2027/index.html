@@ -510,7 +510,7 @@ gtag('config', 'G-8MRD9BZ1VJ');
       </div>
     </div>
   </section>
-  <dialog class="deck-dlg" id="deck-dlg" data-form-id="" aria-labelledby="deck-dlg-h">
+  <dialog class="deck-dlg" id="deck-dlg" data-form-id="55c537bf-eb9f-4f90-91aa-e03852a50760" aria-labelledby="deck-dlg-h">
     <div class="deck-dlg-head"><p id="deck-dlg-h">Get the product overview (PDF)</p><button type="button" class="deck-dlg-x" aria-label="Close" data-deck-close>&times;</button></div>
     <div class="deck-dlg-body" id="deck-dlg-body"></div>
   </dialog>
@@ -554,7 +554,7 @@ if(v)v.addEventListener("click",function(){var id=v.getAttribute("data-vid");if(
 /* Soft copy: HubSpot form in a dialog. Put the MWC 2027 form ID in data-form-id on #deck-dlg (portal 244718287, region na2). Until then the dialog shows an email fallback. */
 var d=document.getElementById("deck-dlg");if(!d||!d.showModal)return;var loaded=false;
 function open(){if(!loaded){loaded=true;var fid=d.getAttribute("data-form-id");var b=document.getElementById("deck-dlg-body");if(fid){var f=document.createElement("div");f.className="hs-form-frame";f.setAttribute("data-region","na2");f.setAttribute("data-form-id",fid);f.setAttribute("data-portal-id","244718287");b.appendChild(f);var sc=document.createElement("script");sc.src="https://js-na2.hsforms.net/forms/embed/244718287.js";sc.defer=true;document.body.appendChild(sc);}else{b.innerHTML=document.getElementById("deck-fb").innerHTML;}}d.showModal();}
-window.addEventListener("message",function(e){var m=e.data;if(m&&m.type==="hsFormCallback"&&m.eventName==="onFormSubmitted"){var b=document.getElementById("deck-dlg-body");if(b&&!b.querySelector(".deck-dl")){var p=document.createElement("p");p.className="deck-dl";p.style.cssText="margin:16px 0 0;font-weight:600";var a=document.createElement("a");a.href="/mwc-2027/syntitan-product-overview.pdf";a.target="_blank";a.rel="noopener";a.textContent="Download the Syntitan product overview (PDF)";p.appendChild(a);b.appendChild(p);}}});
+function showDl(){var b=document.getElementById("deck-dlg-body");if(b&&!b.querySelector(".deck-dl")){var p=document.createElement("p");p.className="deck-dl";p.style.cssText="margin:16px 0 0;font-weight:600";var a=document.createElement("a");a.href="/mwc-2027/syntitan-product-overview.pdf";a.target="_blank";a.rel="noopener";a.textContent="Download the Syntitan product overview (PDF)";p.appendChild(a);b.appendChild(p);}}window.addEventListener("hs-form-event:on-submission:success",showDl);window.addEventListener("message",function(e){var m=e.data;if(m&&m.type==="hsFormCallback"&&m.eventName==="onFormSubmitted")showDl();});
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-deck-open]");if(t){e.preventDefault();e.stopPropagation();open();return;}if(e.target.closest&&e.target.closest("[data-deck-close]")){d.close();return;}if(e.target===d)d.close();},true);
 if(location.hash==="#get-overview")open();})();</script>
 </body>
