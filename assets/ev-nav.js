@@ -59,7 +59,7 @@
   var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function d(s){ var p=s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
   function fmt(e){
-    var a=d(e.start), b=e.end?d(e.end):null, y=a.getFullYear();
+    var a=d(e.start), b=e.end&&e.end!==e.start?d(e.end):null, y=a.getFullYear(); // 하루짜리는 end 가 start 와 같아도 날짜 하나만
     if(KO){ if(!b) return y+'년 '+(a.getMonth()+1)+'월 '+a.getDate()+'일'; if(a.getMonth()===b.getMonth()) return y+'년 '+(a.getMonth()+1)+'월 '+a.getDate()+'–'+b.getDate()+'일'; return y+'년 '+(a.getMonth()+1)+'월 '+a.getDate()+'일–'+(b.getMonth()+1)+'월 '+b.getDate()+'일'; }
     if(!b) return M[a.getMonth()]+' '+a.getDate()+', '+y;
     if(a.getMonth()===b.getMonth()) return M[a.getMonth()]+' '+a.getDate()+'–'+b.getDate()+', '+y;
@@ -115,7 +115,7 @@
 
   function mount(data){
     var body=document.body, ev=(data&&data.events)||[];
-    autoBookingEnd(ev);
+    var SITE=document.getElementById('site-header'); // 공홈 머리글(assets/site/cubig-site.js)이 있으면 = 아래 머리글 대신 서브배너, 바닥글은 공홈 것
     // 카드 상태 알약(예정·진행 중·종료)은 오늘 날짜로 다시 맞춤 — 저장된 글자는 만든 날 기준이라(허브 카드와 같은 규칙)
     document.querySelectorAll('.ev-it[data-s] [data-ev-st]').forEach(function(st){ var a=st.closest('.ev-it'), t=new Date(); t.setHours(0,0,0,0);
       var k=t<d(a.getAttribute('data-s'))?'up':(t<=d(a.getAttribute('data-e')||a.getAttribute('data-s'))?'now':'past');
@@ -123,8 +123,8 @@
     var cta=body.getAttribute('data-cta'), ctaLabel=body.getAttribute('data-cta-label')||(KO?'30분 미팅 신청하기':'Book a 30-minute call');
     if(cta==='/meet/'||cta==='/ko/meet/') cta=KO?'https://cubig.ai/ko/events/meet/':'https://cubig.ai/events/meet/'; // 옛 주소를 적은 페이지도 cubig.ai 미팅 페이지로
 
-    // 상단 띠: 가장 가까운 예정 행사 (페이지가 data-strip="off" 면 생략)
-    if(body.getAttribute('data-strip')!=='off'){
+    // 상단 띠: 가장 가까운 예정 행사 (공홈 머리글이 있는 페이지, data-strip="off" 인 페이지는 생략)
+    if(!SITE && body.getAttribute('data-strip')!=='off'){
       var next=ev.filter(function(e){return !isPast(e);}).sort(function(a,b){return d(a.start)-d(b.start);})[0];
       if(next){
         var link=href(next);
@@ -134,7 +134,6 @@
 
     // 머리글: cubig.ai 공홈과 같은 메뉴 + 행사 목록(햄버거)
     var C=KO?'https://cubig.ai/ko/':'https://cubig.ai/';
-    var SITE=document.getElementById('site-header'); // 공홈 머리글(assets/site/cubig-site.js)이 있으면 = 아래 머리글 대신 서브배너, 바닥글은 공홈 것
     var NAV=KO?[['syntitan/','플랫폼'],['llmcapsule/','역량'],['proof/','신뢰 증거'],['blogs/','자료'],['company/','회사']]
               :[['syntitan/','Platform'],['llmcapsule/','Capabilities'],['proof/','Proof'],['blogs/','Learn'],['company/','Company']];
     var hd=el('<header class="ev-hd"><div class="wrap">'+
@@ -157,6 +156,7 @@
       var subOn=function(){ var on=!hero||hero.getBoundingClientRect().bottom<=64; hd.classList.toggle('is-on',on); };
       window.addEventListener('scroll',subOn,{passive:true}); window.addEventListener('resize',subOn); subOn();
     } else body.insertBefore(hd, strip?strip.nextSibling:body.firstChild);
+    autoBookingEnd(ev); // 서브배너·머리글 버튼까지 그린 뒤에 돌려야 그 예약 버튼도 같이 바뀜
 
     // 햄버거 메뉴: 종류별로 묶고, 각 묶음 안은 최신순
     var groups='';

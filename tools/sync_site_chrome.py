@@ -35,7 +35,21 @@ def fetch(url):
     return urllib.request.urlopen(req, timeout=30).read().decode('utf-8')
 
 
+def decode_cf_email(html):
+    """라이브 공홈에서 가져오면 Cloudflare 가 이메일을 /cdn-cgi/l/email-protection 으로 가려 준다.
+    events 는 Cloudflare 를 안 거쳐 그대로 두면 404 가 되므로 원래 주소로 되돌린다."""
+    def dec(h):
+        b = bytes.fromhex(h)
+        return bytes(x ^ b[0] for x in b[1:]).decode('utf-8')
+    html = re.sub(r'/cdn-cgi/l/email-protection#([0-9a-f]+)', lambda m: 'mailto:' + dec(m.group(1)), html)
+    html = re.sub(r'<(span|a)\b[^>]*\bdata-cfemail="([0-9a-f]+)"[^>]*>.*?</\1>', lambda m: dec(m.group(2)), html, flags=re.S)
+    if 'email-protection' in html or '__cf_email__' in html:
+        sys.exit('이메일 가림 코드가 남아 있습니다. decode_cf_email 을 확인해 주세요.')
+    return html
+
+
 def clean_html(html, base):
+    html = decode_cf_email(html)
     html = html.replace(base.rstrip('/'), LIVE)
     # class 안의 btn / btn--x 만 cs-btn 으로 (다른 낱말 속 btn 은 그대로)
     def fix(m):
@@ -53,6 +67,10 @@ def grab(base, path):
     hd, ft = s.select_one('#site-header'), s.select_one('footer.site-footer')
     if not hd or not ft:
         sys.exit('머리글·바닥글을 못 찾음: ' + path)
+    # '쿠키 설정'(동의 창 다시 열기)은 공홈의 Cookiebot 이 있어야 열린다. events 에는 없어 눌러도 반응이 없으므로 뺀다(2026-12-28 현세).
+    # events 에 동의 창을 넣으면 이 두 줄을 지운다.
+    for b in ft.select('[data-consent-open]'):
+        b.decompose()
     gate = ''
     for sc in s.select('head script:not([src])'):
         if 'nav-ready' in (sc.string or ''):
