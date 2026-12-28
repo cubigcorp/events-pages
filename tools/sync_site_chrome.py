@@ -67,6 +67,10 @@ def grab(base, path):
     hd, ft = s.select_one('#site-header'), s.select_one('footer.site-footer')
     if not hd or not ft:
         sys.exit('머리글·바닥글을 못 찾음: ' + path)
+    # '쿠키 설정'(동의 창 다시 열기)은 공홈의 Cookiebot 이 있어야 열린다. events 에는 없어 눌러도 반응이 없으므로 뺀다(2026-12-28 현세).
+    # events 에 동의 창을 넣으면 이 두 줄을 지운다.
+    for b in ft.select('[data-consent-open]'):
+        b.decompose()
     gate = ''
     for sc in s.select('head script:not([src])'):
         if 'nav-ready' in (sc.string or ''):
