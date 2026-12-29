@@ -601,6 +601,7 @@ document.addEventListener("click", e => {
 const FORM_ID = "f6f65ade-fd8a-41f2-8014-1ffaa08de479";
 const askBox = () => document.querySelector("#hsform textarea") || $("ask-text");
 let scene = "";
+function fill(el, v) { el.value = v; ["input", "change"].forEach(n => el.dispatchEvent(new Event(n, { bubbles: true }))); }
 if (FORM_ID) {
   const s = document.createElement("script");
   s.src = "https://js-na2.hsforms.net/forms/embed/v2.js"; s.charset = "utf-8";
@@ -609,6 +610,11 @@ if (FORM_ID) {
     translations: { ko: { required: "이 칸도 채워 주세요.", missingSelect: "선택해 주세요.", invalidEmail: "이메일 주소를 다시 확인해 주세요.", invalidEmailFormat: "이메일 주소를 다시 확인해 주세요." } },
     onFormReady: () => {
       const t = document.querySelector("#hsform textarea"); if (t) t.placeholder = $("ask-text").placeholder;
+      // 폼이 늦게 떠도 먼저 고르거나 적은 내용이 남게 옮겨 적기
+      [["textarea", "ask-text"], ['input[name="company"]', "ask-org"], ['input[name="firstname"]', "ask-name"]].forEach(([sel, id]) => {
+        const to = document.querySelector("#hsform " + sel), v = $(id).value;
+        if (to && v && !to.value) fill(to, v);
+      });
       $("hsform").hidden = false; $("mailform").hidden = true;
     },
     onFormSubmitted: () => {
@@ -623,7 +629,7 @@ if (FORM_ID) {
 document.querySelectorAll(".say").forEach(b => b.addEventListener("click", () => {
   const box = askBox(), q = b.querySelector(".say-q").textContent.replace(/[“”]/g, "");
   const quotes = [...document.querySelectorAll(".say-q")].map(x => x.textContent.replace(/[“”]/g, ""));
-  if (!box.value.trim() || quotes.includes(box.value.trim())) { box.value = q; box.dispatchEvent(new Event("input", { bubbles: true })); box.dispatchEvent(new Event("change", { bubbles: true })); }
+  if (!box.value.trim() || quotes.includes(box.value.trim())) fill(box, q);
   scene = b.dataset.scene;
   document.querySelectorAll(".say").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
   tk("scene_" + scene);
@@ -659,11 +665,11 @@ $("demo-video").addEventListener("play", () => tkOnce("video_play"));
 $("demo-video").addEventListener("ended", () => tkOnce("video_end"));
 ["prev", "next", "thumbs", "full"].forEach(id => $(id).addEventListener("click", () => tkOnce("deck_browse")));
 
-// 어느 칸까지 보셨는지 : 칸이 화면 가운데에 들어오면 한 번
+// 어느 칸까지 보셨는지 : 칸이 화면 가운데에 들어오면 한 번 (값 이름은 공홈 section_view와 같게 cta_id, cta_location)
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
-    if (typeof gtag === "function") gtag("event", "section_view", { section_id: "talkit_" + e.target.id });
+    if (typeof gtag === "function") gtag("event", "section_view", { cta_id: "section_view", cta_location: "talkit-follow-up:" + e.target.id });
   }), { rootMargin: "-45% 0px -45% 0px" });
   ["why", "scenes", "request", "try", "demo-video", "faq", "deck", "interview", "feature", "check"].forEach(id => { const e = $(id); if (e) io.observe(e); });
 }
