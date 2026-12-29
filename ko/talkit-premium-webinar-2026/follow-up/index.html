@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="v1.0">
-<meta name="description" content="토크아이티 프리미엄 웨비나에서 큐빅 발표를 보신 분께 드리는 안내입니다. 시연 영상을 다시 보고, 우리 상황 검토를 요청하실 수 있습니다.">
+<meta name="version" content="v2.0">
+<meta name="description" content="토크아이티 프리미엄 웨비나에서 큐빅 발표를 보신 분께 드리는 안내입니다. 시연 영상과 질문별 답변을 다시 보고, 우리 상황 검토를 요청하실 수 있습니다.">
 <title>CUBIG(큐빅) · 토크아이티 프리미엄 웨비나</title>
 <meta property="og:title" content="토크아이티 프리미엄 웨비나 · 큐빅 발표">
 <meta property="og:type" content="article">
@@ -36,367 +36,268 @@ gtag('config', 'G-8MRD9BZ1VJ');
 <script src="/assets/site/cubig-site.js" defer></script>
 <script src="/assets/ev-nav.js" defer></script>
 <style>
-/* v1.0 (2026-12-21) 토크아이티 웨비나용. 전자신문 후속 안내(v3.x) 틀을 가져옴. 원래 기록: events.cubig.ai 로 이전(공홈 하위, 유이사님 지시). 저장소 규칙에 따라 페이지 안 링크의 UTM과 채팅 구분 스크립트 제거, 유입 구분은 들어오는 링크의 UTM으로.
-   v3.0 (2026-12-14) "Syntitan 샘플 직접 해보기" 도착 주소를 syntitan.ai/home → syntitan.ai/model-ready/new?kind=sample (방송 사례인 통신 가입자 이탈 샘플이 채워진 모델 레디 화면, 로그인 없이 열림 확인).
-   v2.9 (2026-12-14) 말투 검수 10건 반영(첫 화면 문장, 사례 해설 두 문장, 주석, 적을 것 둘째 줄, Syntitan 카드 제목, 다섯 문항 ③④⑤, 마지막 질문). 제품 소개 표기 "AI-ready data platform"은 유지.
-   v2.8 (2026-12-14) 검토 요청 안내에서 "원본 파일은 보내지 않으셔도 됩니다" 삭제(첫 화면 버튼 아래에 같은 말이 있음).
-   v2.7 (2026-12-14) 글 줄이기 : 사례 해설 한 문장, 검토 요청 안내 두 문장, Syntitan 카드의 안내 문단과 주소 줄 삭제.
-   v2.6 (2026-12-14) Syntitan 자세히 알아보기를 인터뷰 카드와 같은 두 칸 카드로 : 왼쪽은 도착 페이지 첫 화면 문장과 로고, 오른쪽은 안내와 버튼.
-   v2.5 (2026-12-14) 검토 요청 아래에 "Syntitan 자세히 알아보기" 칸(cubig.ai/ko/syntitan, UTM page-syntitan / page-syntitan-chat). 아직 업무가 정해지지 않은 사람의 다음 걸음.
-   v2.4 (2026-12-14) 탭 제목을 cubig.ai/ko 형식("CUBIG(큐빅) · …")으로.
-   v2.3 (2026-12-14) 소개서 칸을 처음부터 펼친 상태로, 접는 줄 이름은 "Syntitan 소개서".
-   v2.2 (2026-12-14) 인터뷰 칸에 id="interview" : 방송 채팅에서 #interview로 바로 이동.
-   v2.1 (2026-12-14) 문장 검수 반영 : 사례 해설·검토 요청 안내·다섯 문항·마지막 질문을 실무 말투로, 소개서 칸 "방송"을 "웨비나"로, 넘겨 보기 안내에 썸네일.
-   v2.0 (2026-12-14) 첫 화면 약속 문장을 "오늘 보신 과정은 여러분 업무로도 해 보실 수 있습니다"로, 사례 칸의 영상 설명 줄 삭제, 복사 안내의 칸 이름을 실제 폼(메시지)과 맞춤.
-   v1.9 (2026-12-14) 전용 저장소로 분리(jwchoi-cubig.github.io/etnews-webinar/), 옛 주소 cubig-ax-talk-decks/etnews-webinar/는 쿼리·해시를 그대로 넘기는 안내 페이지로. 내용은 아래 v1.8 흐름 재구성판 그대로.
-   v1.8 (2026-12-11) 흐름을 다시 짬 : 참여 감사 → 오늘 본 사례(결과 한 칸) → 우리 업무 한 건 검토 요청. 스크립트가 안 돌면 결과 단계 그대로 보임. 외부 라이브러리 없음.
-   v1.7 (2026-12-11) Neon 1차 검수 반영 : 내부 용어(준비본·입력 항목·학습 사례)를 쉬운 말로, 숫자에 증감 표시, 검토 요청과 점검의 주체 대비, 복사 → 이동 순서.
-   v1.6 (2026-12-11) 메시지 하나로 정리 : 첫 화면 = 19장(v0.40)과 같은 질문 + 약속 한 줄 + 주 버튼 하나, 방송 7장 장면, 검토 요청, 다섯 문항은 혼자 먼저 해 보기, 소개서·인터뷰는 더 보기.
-   v1.5 (2026-12-08) 정민찬 대표님 12/4 피드백 반영 : 첫 화면 = 우리 업무 한 건 점검하기 + 버튼 둘, 인터뷰는 아래로, 다음 행동은 Syntitan 하나로.
-   색·글꼴·버튼은 cubig.ai/ko 첫 화면 값(2026-11-30 실측) : 흰 바탕, 글자 #16161A / 둘째 줄 #84848F / 본문 #6B6B76, 버튼 모서리 6px 검정 #1C1C1C, Manrope + Pretendard, 보라 #8A77E0 */
-/* v3.2 (2026-12-14) 기존 이벤트 상세 페이지 틀로 맞춤(현세): 공홈 머리글·바닥글·경로·d-hero·공용 CSS·ev-nav.js. 이 페이지 스타일은 .fu 안으로 한정, 공용 CSS와 겹치는 클래스(n·note·num·row·sec)는 fu-* 로 이름 변경. */
-.fu {
-  --bg: #fff;
-  --soft: #f7f7f9;
-  --panel: #ffffff;
-  --line: #e2e3e8;
-  --fg: #16161a;
-  --sub: #84848f;
-  --muted: #5f5f6a;
-  --purple: #8a77e0;
-  --purple-ink: #5a48b8;
-  --purple-soft: #f3f0fc;
-  --ink: #1c1c1c;
-  --display: "Manrope", "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, sans-serif;
-  --body: "Manrope", "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, sans-serif;
-  
-}
-.fu a:focus-visible, .fu button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
-
-/* 첫 화면 */
-
-/* 점검 카드 */
-.fu .check { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden;
-  box-shadow: 0 1px 2px rgba(22,22,26,.04), 0 14px 36px -22px rgba(90,72,184,.35); }
-.fu .check-head { appearance: none; width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; background: #fff; border: 0;
-  padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; }
-.fu .check-head:hover { background: #fcfbff; }
-.fu .check-k { grid-column: 1; font-size: 13px; font-weight: 600; color: var(--purple-ink); }
-.fu .check-t { grid-column: 1; font-size: clamp(21px, 3vw, 25px); font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
-.fu .check-s { grid-column: 1; font-size: 15px; color: var(--muted); }
-.fu .chev { grid-column: 2; grid-row: 1 / span 3; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #fff; background: var(--ink);
-  border-radius: 6px; padding: 9px 14px; white-space: nowrap; }
-.fu .chev i { font-style: normal; display: inline-block; transition: transform .2s; }
-.fu .check-head[aria-expanded="true"] .chev i { transform: rotate(180deg); }
-.fu .check-body { border-top: 1px solid var(--line); padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 18px; }
-.fu .example { margin: 0; padding: 16px 18px; background: var(--soft); border-radius: 10px; color: #33333b; font-size: 16px; line-height: 1.75; }
-.fu .qs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
-.fu .qs li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 6px; padding: 14px 0; border-top: 1px solid var(--line); }
-.fu .qs li:first-child { border-top: 0; padding-top: 2px; }
-.fu .qs .fu-n { font-family: var(--body); font-size: 20px; line-height: 1.4; color: var(--purple-ink); font-weight: 600; }
-.fu .qs p { margin: 0; font-size: 16px; line-height: 1.75; color: #33333b; }
-.fu .qs b { color: var(--fg); font-weight: 700; }
-.fu .blank { display: inline-block; min-width: 3.2em; border-bottom: 1.5px solid #9b9ba6; text-align: center; color: transparent; line-height: 1.2; }
-.fu .last { margin: 0; padding: 16px 18px; border-left: 3px solid var(--purple); background: var(--purple-soft); border-radius: 0 10px 10px 0; font-size: 16px; line-height: 1.75; color: #2b2740; }
-.fu .last b { font-weight: 700; }
-.fu .copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.fu .copied { font-size: 14px; color: var(--purple-ink); }
-
-/* 버튼 */
-.fu .acts { display: flex; flex-wrap: wrap; gap: 10px; }
-.fu .cta, .fu .ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; text-decoration: none; border-radius: 6px; cursor: pointer; white-space: nowrap; }
-.fu .cta { background: var(--ink); color: #fcfbf8; border: 1px solid var(--ink); padding: 11px 20px; }
+/* 토크아이티 웨비나 후속 안내 v2 (2026-12-29)
+   흐름 : 방송 속 장면 → 기록에 빠진 것 → 우리 이야기 메일로 → 사례 → 질문 → 제품 → 이어 볼 내용
+   바탕은 옅은 회색과 흰색을 번갈아 쓰고, 어두운 구간은 메일 쓰는 곳 한 번만. 스타일은 .fu와 .fu-chat 안에서만 적용 */
+.fu { --line: #e2e3e8; --fg: #16161a; --sub: #6b6b76; --muted: #55555f; --purple: #8a77e0; --purple-ink: #5a48b8; --purple-soft: #f3f0fc; --ink: #1c1c1c; --warn: #c2542d;
+  color: var(--fg); font-size: 17px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.fu [hidden] { display: none !important; }
+.fu a:focus-visible, .fu button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.fu [id], .fu.fu-s[id] { scroll-margin-top: 136px; }
+.fu-s { padding: 104px 0; }
+.fu-white { background: #fff; border-block: 1px solid #ececf0; }
+main .fu p, :lang(ko) main .fu p { margin: 0; max-width: none; text-wrap: pretty; }
+.fu h2, .fu h3 { margin: 0; }
+.fu .fu-h { font-size: clamp(27px, 3vw, 40px); font-weight: 600; line-height: 1.3; letter-spacing: -.03em; }
+.fu .fu-h3 { font-size: clamp(21px, 2vw, 26px); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
+.fu .sec-k { font-size: 14px; font-weight: 600; color: var(--purple-ink); }
+.fu .fu-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 72px; align-items: center; }
+.fu .fu-two.top { align-items: start; }
+.fu .fu-txt { display: flex; flex-direction: column; gap: 18px; }
+.fu .fu-txt > p { color: var(--muted); }
+.fu .fu-txt .sec-k + .fu-h { margin-top: -10px; }
+main .fu p.fu-note { font-size: 14px; line-height: 1.55; color: var(--sub); }
+main .fu p.fu-note.wide { margin-top: 32px; }
+.fu .tlink { color: var(--purple-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(90,72,184,.35); }
+.fu .tlink:hover { border-bottom-color: currentColor; }
+.fu .cta, .fu .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; font: inherit; font-size: 16px; font-weight: 600; border-radius: 8px; cursor: pointer; text-decoration: none; }
+.fu .cta { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
 .fu .cta:hover { background: #000; }
-.fu .ghost { color: var(--ink); background: #fff; border: 1px solid #c9cad1; padding: 11px 20px; }
+.fu .ghost { background: #fff; color: var(--ink); border: 1px solid #c9cad1; font-weight: 500; }
 .fu .ghost:hover { border-color: var(--ink); }
-.fu .next-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.fu .next-acts a { padding: 15px 18px; font-size: 17px; white-space: normal; text-align: center; line-height: 1.35; }
-.fu .next-acts small { display: block; font-size: 13px; font-weight: 500; opacity: .75; }
-.fu .next-acts .cta small { opacity: .8; }
-.fu .next-acts a > span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.fu .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 
-/* 본문 칸 */
-.fu { padding-block: 40px 36px; display: flex; flex-direction: column; gap: 40px; }
-.fu .sec-k { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--purple-ink); background: var(--purple-soft); padding: 3px 11px; border-radius: 999px; }
-.fu .sec-t { margin: 0; font-size: clamp(22px, 3vw, 28px); font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
-.fu .sec-p { margin: 0; color: var(--muted); font-size: 16px; max-width: 60ch; }
-.fu .fu-note { margin: 0; font-size: 14px; color: var(--sub); }
+/* 첫 화면 대화 */
+.fu-chat { align-self: center; background: #fff; border: 1px solid #e2e3e8; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; word-break: keep-all; box-shadow: 0 24px 56px -36px rgba(90,72,184,.5); }
+main .fu-chat p, :lang(ko) main .fu-chat p { margin: 0; max-width: none; }
+:lang(ko) main .fu-chat p.who { font-size: 14px; line-height: 1.5; color: #6b6b76; margin-bottom: 8px; }
+:lang(ko) main .fu-chat .bub + .who { margin-top: 22px; }
+:lang(ko) main .fu-chat p.src { margin-top: 24px; padding-top: 14px; border-top: 1px solid #ececf0; font-size: 14px; line-height: 1.5; color: #6b6b76; }
+.fu-chat .who.r { text-align: right; }
+main .fu-chat .bub { font-size: 18px; line-height: 1.55; padding: 14px 18px; border-radius: 16px; max-width: 84%; }
+.fu-chat .me { background: #f3f0fc; color: #16161a; border-top-left-radius: 4px; align-self: flex-start; }
+.fu-chat .ai { background: #1c1c1c; color: #fff; border-top-right-radius: 4px; align-self: flex-end; }
+.fu-chat mark { background: none; color: #5a48b8; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .fu-chat p { animation: fuSay .45s ease-out both; }
+  .fu-chat p:nth-child(3), .fu-chat p:nth-child(4) { animation-delay: .9s; }
+  .fu-chat p:nth-child(5), .fu-chat p:nth-child(6) { animation-delay: 2s; }
+}
+@keyframes fuSay { from { opacity: 0; transform: translateY(8px); } }
 
-/* 검토 요청 */
-.fu .request { scroll-margin-top: 16px; border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px; background: #fff; }
-.fu .request:target { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
-.fu .ask { margin: 4px 0 2px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.fu .ask li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 16px; color: #33333b; }
-.fu .ask li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); margin: 10px 0 0 6px; }
-.fu .request .acts { margin-top: 6px; }
-.fu #hsform:empty { display: none; }
+/* 상담 기록 */
+.fu .log { margin: 0; }
+.fu .log-h, .fu .log-r { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 20px; align-items: center; }
+.fu .log-h { font-size: 14px; color: var(--sub); padding: 0 20px 10px; border-bottom: 1px solid var(--fg); }
+.fu .log-r { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; color: var(--muted); }
+.fu .log-r b { font-weight: 500; }
+.fu .log-r.hit { background: #fdf4ef; color: var(--fg); font-size: 17px; font-weight: 600; padding: 20px; }
+.fu .log-r.hit b { color: var(--warn); font-weight: 700; }
+.fu .log-r em { display: block; font-style: normal; font-size: 14px; font-weight: 500; }
+main .fu p.log-n { padding: 14px 20px; background: #fdf4ef; border-top: 1px dashed #e5b9a4; font-size: 16px; line-height: 1.55; }
+.fu .log-n b { color: var(--warn); font-weight: 600; margin-right: 12px; }
+.fu .log figcaption { margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--sub); }
 
-/* 인터뷰 카드 */
-.fu .press { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.fu .press-img { display: block; background: #2a2340; }
-.fu .press-img img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
-.fu .press-txt { padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; justify-content: center; min-width: 0; }
-.fu .press-t { margin: 0; font-size: clamp(19px, 2.2vw, 22px); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; }
-.fu .press-l { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; line-height: 1.7; }
-.fu .press-l li::marker { color: var(--purple); }
+/* 이야기 고르기와 메일 */
+.fu-dark { background: #16121f; color: #fff; }
+.fu-dark h2.fu-h { color: #fff; }
+.fu-dark .fu-txt > p { color: #c3bfd0; }
+main .fu-dark p.fu-note { color: #9a95a9; }
+.fu .says { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.fu .say { font: inherit; color: #fff; text-align: left; cursor: pointer; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr) 20px; column-gap: 16px; align-items: center; word-break: keep-all; transition: background .2s, border-color .2s; }
+.fu .say:hover { background: rgba(255,255,255,.1); }
+.fu .say[aria-pressed="true"] { background: rgba(138,119,224,.24); border-color: #a99aee; }
+.fu .say-q { font-size: 17px; font-weight: 600; line-height: 1.5; }
+.fu .say > i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.4); box-sizing: border-box; }
+.fu .say[aria-pressed="true"] > i { border: 6px solid #c5b9fb; }
+.fu .say-a { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s; font-size: 15px; line-height: 1.65; color: #d5d0e4; }
+.fu .say-a > span { overflow: hidden; visibility: hidden; }
+.fu .say[aria-pressed="true"] .say-a { grid-template-rows: 1fr; }
+.fu .say[aria-pressed="true"] .say-a > span { visibility: visible; padding-top: 8px; }
+.fu .mail { background: #fff; color: var(--fg); border-radius: 20px; overflow: hidden; }
+main .fu .mail p { font-size: 15px; line-height: 1.6; }
+main .fu .mail p.mail-r { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 14px 28px; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; }
+.fu .mail-r span { color: var(--sub); font-weight: 400; }
+.fu .mail-b { padding: 24px 28px 28px; }
+.fu .mail label { display: block; font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 8px; }
+.fu .mail textarea, .fu .mail input:not([type="checkbox"]):not([type="submit"]) { display: block; font: inherit; font-size: 17px; line-height: 1.6; width: 100%; box-sizing: border-box; padding: 12px 16px; border: 1px solid #cfcbe0; border-radius: 10px; background: #faf9fe; color: var(--fg); }
+.fu .mail textarea { min-height: 124px; resize: vertical; }
+.fu .mail textarea:focus, .fu .mail input:focus { outline: 2px solid var(--purple); outline-offset: 1px; }
+.fu .mail ::placeholder { color: #7d7d88; }
+.fu .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.fu .mail .cta, .fu .mail .hs-button { width: 100%; box-sizing: border-box; min-height: 54px; font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: 8px; cursor: pointer; }
+.fu .mail .hs-button:hover { background: #000; }
+main .fu .mail #mailform p { margin-top: 12px; color: var(--sub); }
+main .fu .mail p.mail-n { margin-top: 14px; color: var(--sub); }
+/* HubSpot 삽입 폼을 같은 모양으로 */
+.fu .mail .hs-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+.fu .mail .hs-form > * { grid-column: 1 / -1; }
+.fu .mail .hs-form fieldset { display: contents; }
+.fu .mail .hs-form fieldset > * { grid-column: 1 / -1; }
+.fu .mail .hs-form .hs-form-field, .fu .mail .hs-form .input, .fu .mail .hs-form .legal-consent-container, .fu .mail .hs-form .hs-dependent-field, .fu .mail .hs-form .inputs-list, .fu .mail .hs-form .hs-form-booleancheckbox { width: 100% !important; max-width: none !important; float: none !important; padding: 0 !important; }
+.fu .mail .hs-form .hs-input:not([type="checkbox"]) { width: 100% !important; max-width: none !important; }
+.fu .mail .hs-form .legal-consent-container .hs-richtext:empty, .fu .mail .hs-form .legal-consent-container > .hs-richtext { display: none; }
+.fu .mail .hs-form-field { grid-column: 1 / -1; margin: 0; }
+.fu .mail .form-columns-2 .hs-form-field { grid-column: auto; min-width: 0; }
+.fu .mail .hs-form .input { margin: 0 !important; }
+.fu .mail .hs-form-required { color: var(--warn); margin-left: 3px; }
+.fu .mail .hs-error-msgs { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; color: var(--warn); }
+.fu .mail .hs_error_rollup, .fu .mail .hs-form .hs_error_rollup * { display: none !important; }
+.fu .mail .hs-error-msgs label { font-size: 14px; font-weight: 500; margin: 0; }
+.fu .mail .legal-consent-container, .fu .mail .legal-consent-container p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.fu .mail .inputs-list { list-style: none; margin: 0; padding: 0; }
+.fu .mail .hs-form-booleancheckbox-display > span { flex: 1; min-width: 0; margin: 0; }
+.fu .mail .hs-form-booleancheckbox-display { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 500; margin: 0; }
+.fu .mail input[type="checkbox"].hs-input { width: 20px !important; height: 20px !important; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--purple-ink); }
+.fu .mail .legal-consent-container a { color: var(--purple-ink); font-weight: 600; text-underline-offset: 3px; }
+.fu .mail .submitted-message { padding: 24px 0 8px; }
+.fu .mail-b:has(.submitted-message) .mail-n { display: none; }
+main .fu .mail .submitted-message p { font-size: 19px; font-weight: 600; line-height: 1.6; }
+.fu .ask-copy { font: inherit; font-weight: 600; color: var(--purple-ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fu .after { margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.18); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 72px; align-items: start; }
+main .fu p.after-t { font-size: 18px; font-weight: 600; line-height: 1.6; }
+.fu .after ul { list-style: none; margin: 0; padding: 0; }
+.fu .after li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); color: #d5d0e4; }
+.fu .after li:first-child { padding-top: 0; }
+.fu .after li:last-child { border-bottom: 0; }
 
-/* 소개서 */
-.fu .deck { display: flex; flex-direction: column; gap: 12px; }
-.fu .deck-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
-.fu .deck-head > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.fu .viewer { position: relative; border-radius: 14px; overflow: hidden; background: var(--soft); aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--line); touch-action: pan-y; }
+/* 사례 */
+.fu .ppl { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+main .fu p.ppl-t { font-size: 17px; font-weight: 600; line-height: 1.5; margin-bottom: 14px; display: flex; justify-content: space-between; gap: 12px; }
+.fu .ppl-t span { font-size: 14px; font-weight: 400; color: var(--sub); }
+.fu .dots { display: block; width: 100%; height: auto; }
+.fu .dots .a, .fu .lg .a { fill: #5a48b8; background: #5a48b8; }
+.fu .dots .b, .fu .lg .b { fill: #b3a5f0; background: #b3a5f0; }
+.fu .dots .c { fill: #fff; stroke: #c9cad1; stroke-width: 1.5; }
+.fu .dots .d, .fu .lg .d { fill: #c2542d; background: #c2542d; }
+.fu .dots .e, .fu .lg .e { fill: #f0ab8e; background: #f0ab8e; }
+.fu .lg .c { background: #fff; box-shadow: inset 0 0 0 1.5px #c9cad1; }
+.fu .lg { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--muted); }
+.fu .lg li { display: inline-flex; align-items: center; gap: 7px; }
+.fu .lg i { width: 11px; height: 11px; border-radius: 50%; }
+.fu .lg + .ppl-t { margin-top: 32px; }
+main .fu p.ppl-s { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 18px; }
+.fu .ppl-s b { font-size: 24px; font-weight: 700; letter-spacing: -.02em; margin-left: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fu .ppl.wait .b, .fu .ppl.wait .e { opacity: .12; }
+  .fu .dots circle { transition: opacity .8s ease; }
+}
+.fu .vid { margin-top: 72px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.fu .vwrap { position: relative; }
+.fu .demo-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; background: #120f1e; }
+.fu .vplay { position: absolute; inset: 0; width: 100%; border: 0; border-radius: 20px; background: none; cursor: pointer; }
+.fu .vplay i { position: absolute; left: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%; background: #fff; }
+.fu .vplay i::after { content: ""; position: absolute; left: 22px; top: 18px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #1c1c1c; }
+.fu .vplay:hover i { background: #e9e3fb; }
+.fu .pc { display: block; margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--sub); }
+
+/* 질문 */
+.fu .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 72px; align-items: start; }
+.fu .faq-side { display: flex; flex-direction: column; gap: 16px; color: var(--muted); position: sticky; top: 140px; }
+.fu .faq-side h2 { color: var(--fg); }
+.fu .faq-list { border-top: 1px solid var(--fg); }
+.fu .faq-list details { border-bottom: 1px solid var(--line); }
+.fu .faq-list summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 16px; align-items: center; padding: 22px 4px; font-size: 19px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; }
+.fu .faq-list summary::-webkit-details-marker { display: none; }
+.fu .faq-list summary:hover, .fu .faq-list details[open] > summary { color: var(--purple-ink); }
+.fu .faq-list summary:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; border-radius: 4px; }
+.fu .faq-x { position: relative; width: 14px; height: 14px; justify-self: end; }
+.fu .faq-x::before, .fu .faq-x::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: currentColor; }
+.fu .faq-x::after { transform: rotate(90deg); }
+.fu .faq-list details[open] .faq-x::after { transform: rotate(0); }
+.fu .faq-a { padding: 0 4px 28px; display: flex; flex-direction: column; gap: 12px; color: var(--muted); }
+.fu .faq-a .faq-lead { color: var(--fg); font-weight: 600; }
+.fu .faq-grid { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.fu .faq-grid > div { background: var(--purple-soft); border-radius: 10px; padding: 14px 16px; }
+.fu .faq-grid dt { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--purple-ink); }
+.fu .faq-grid dd { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #33333b; }
+.fu .faq-rows { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fu .faq-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 12px 16px; font-size: 16px; line-height: 1.5; }
+.fu .faq-rows > div + div { border-top: 1px solid var(--line); }
+.fu .faq-rows dd { margin: 0; font-weight: 600; color: var(--fg); }
+
+/* 제품과 소개서 */
+.fu .deck { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.fu .learn-logo { width: 148px; height: auto; display: block; }
+.fu .deck-v { min-width: 0; }
+.fu .viewer { position: relative; border-radius: 16px; overflow: hidden; background: #120f1e; aspect-ratio: 16 / 9; touch-action: pan-y; }
 .fu .viewer img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.fu .viewer:fullscreen { border: 0; border-radius: 0; background: #000; }
+.fu .viewer:fullscreen { border-radius: 0; background: #000; }
 .fu .progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--purple); transition: width .2s ease; }
-.fu .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
-  background: rgba(255,255,255,.92); color: var(--ink); font-size: 22px; cursor: pointer; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(22,22,26,.08); }
-.fu .nav:hover:not([disabled]) { border-color: var(--ink); }
-.fu .nav[disabled] { opacity: .3; cursor: default; }
-.fu .prev { left: 12px; }
-.fu .next { right: 12px; }
-.fu .pager { position: absolute; right: 14px; bottom: 12px; font-family: var(--display); font-size: 13px; color: var(--ink); background: rgba(255,255,255,.92); padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
-.fu .full { position: absolute; right: 14px; top: 12px; font: inherit; font-size: 12px; color: var(--ink); background: rgba(255,255,255,.92); border: 1px solid var(--line); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
-.fu .thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-color: var(--line) transparent; }
-.fu .thumb { flex: 0 0 auto; width: 104px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: var(--soft); cursor: pointer; opacity: .5; }
+.fu .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.fu .nav[disabled] { opacity: 0; pointer-events: none; }
+.fu .prev { left: 14px; }
+.fu .next { right: 14px; }
+.fu .pager { position: absolute; right: 14px; bottom: 14px; font-size: 14px; line-height: 1.5; color: var(--ink); background: rgba(255,255,255,.94); padding: 2px 11px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.fu .full { position: absolute; right: 14px; top: 14px; font: inherit; font-size: 14px; line-height: 1.5; color: var(--ink); background: rgba(255,255,255,.94); border: 0; padding: 4px 11px; border-radius: 6px; cursor: pointer; }
+.fu .thumbs { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.fu .thumb { aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: #e9e9ef; cursor: pointer; opacity: .55; }
 .fu .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .fu .thumb[aria-current="true"] { border-color: var(--purple); opacity: 1; }
 
-/* 행사 띠 */
-@media (max-width: 760px) {
-.fu .press { grid-template-columns: 1fr; }
-.fu .press-txt { padding: 20px; }
-}
-@media (max-width: 600px) {
-.fu .check-head { grid-template-columns: 1fr; padding: 18px; }
-.fu .chev { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
-.fu .check-body { padding: 18px 16px 20px; }
-.fu .example, .fu .last { padding: 14px 15px; }
-.fu .qs li { grid-template-columns: 26px minmax(0, 1fr); }
-.fu .next-acts { grid-template-columns: 1fr; }
-.fu .request { padding: 20px 18px 22px; }
-.fu .request .acts a { flex: 1 1 100%; }
-.fu { padding-block: 32px 28px; gap: 32px; }
-.fu .nav { width: 36px; height: 36px; font-size: 17px; }
-.fu .full { display: none; }
-.fu .thumb { width: 84px; }
-}
-@media (prefers-reduced-motion: reduce) {
-.fu .chev i, .fu .progress { transition: none; } }
-
-/* v1.8 점 그림 */
-.fu .steps li.fig { grid-column: 1 / -1; gap: 12px; }
-.fu .steps li.fig + li { grid-column: 1 / -1; }
-.fu .fig-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; }
-.fu .fig-nums .fu-num b { font-weight: 700; font-variant-numeric: tabular-nums; }
-.fu .steps .fig-nums .fu-num + .fu-num { margin-top: 0; }
-.fu .steps .fu-num > span[id] { font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; letter-spacing: inherit; }
-.fu .steps .fu-num > span[id$="-d"] { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-.fu .fig-dots { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid #dcd5f6; border-radius: 12px; padding: 14px 14px 12px; max-width: 720px; }
-.fu .fig-dots .dl { font-size: 13px; font-weight: 600; color: var(--fg); }
-.fu .fig-dots .dl + svg + .dl { margin-top: 8px; }
-.fu .dots { display: block; width: 100%; height: auto; }
-.fu .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); }
-.fu .steps .legend li { border: 0; padding: 0; background: none; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; border-radius: 0; }
-.fu .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
-.fu .fig-cap { font-size: 13px; color: var(--sub); }
-.fu .replay { align-self: flex-start; font: inherit; font-size: 13px; font-weight: 600; color: var(--purple-ink); background: #fff; border: 1px solid #c9c0f0; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
-.fu .replay:hover { border-color: var(--purple-ink); }
-@media (max-width: 600px) {
-.fu .fig-nums { grid-template-columns: 1fr; gap: 8px; }
-.fu .fig-dots { padding: 12px 10px 10px; } }
-/* v1.8 사례 직접 해보기 */
-.fu .demo { border: 1px solid #dcd5f6; border-radius: 16px; background: #fff; overflow: hidden; }
-.fu .demo-nav { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--purple-soft); border-bottom: 1px solid #dcd5f6; }
-.fu .demo-nav li { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 13px; font-weight: 600; color: var(--sub); border-bottom: 3px solid transparent; }
-.fu .demo-nav b { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; background: #fff; border: 1px solid #c9c0f0; color: var(--sub); }
-.fu .demo-nav li.now { color: var(--purple-ink); border-bottom-color: var(--purple-ink); background: #fff; }
-.fu .demo-nav li.now b, .fu .demo-nav li.past b { background: var(--purple-ink); border-color: var(--purple-ink); color: #fff; }
-.fu .demo-nav li.past { color: var(--fg); }
-.fu .demo-body { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
-.fu .pane { display: flex; flex-direction: column; gap: 6px; }
-.fu .pane + .pane { margin-top: 14px; }
-.fu .pane .sn { font-size: 13px; font-weight: 600; color: var(--purple-ink); }
-.fu .pane .st { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em; }
-.fu .pane .sd { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
-.fu .pane .done { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
-.fu .pane .done li::before { content: "✓"; color: var(--purple-ink); font-weight: 700; margin-right: 8px; }
-.fu .demo.on .pane { display: none; margin-top: 0; min-height: 104px; }
-.fu .demo.on[data-step="1"] .pane[data-pane="1"], .fu .demo.on[data-step="2"] .pane[data-pane="2"], .fu .demo.on[data-step="3"] .pane[data-pane="3"], .fu .demo.on[data-step="4"] .pane[data-pane="4"] { display: flex; }
-.fu .fig { display: flex; flex-direction: column; gap: 12px; }
-.fu .fig .fu-num { display: block; font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; color: var(--purple-ink); line-height: 1.25; }
-.fu .fig .fu-num.warn { color: #c2542d; }
-.fu .fig .fu-num .nl { display: block; font-family: var(--body); font-size: 14px; font-weight: 600; color: var(--fg); letter-spacing: 0; }
-.fu .fig .fu-num small { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-.fu .fig .fig-dots { max-width: none; background: #fbfaff; }
-.fu .dots circle { transition: fill .35s ease; }
-.fu .demo.on[data-step="1"] circle[data-g="more"], .fu .demo.on[data-step="2"] circle[data-g="more"] { fill: #9b9ba6; }
-.fu .demo.on[data-step="1"] circle[data-g="fpmore"], .fu .demo.on[data-step="2"] circle[data-g="fpmore"] { fill: #e4e4ec; }
-.fu .demo.on[data-step="1"] .after, .fu .demo.on[data-step="2"] .after, .fu .demo.on[data-step="1"] .aft, .fu .demo.on[data-step="2"] .aft { display: none; }
-.fu .demo.on[data-step="2"] .fig { opacity: .45; }
-.fu .legend li { display: inline-flex; align-items: center; gap: 6px; }
-.fu .demo-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.fu .demo-btn { font: inherit; font-size: 16px; font-weight: 700; color: #fff; background: #1b1b1f; border: 0; border-radius: 10px; padding: 14px 22px; cursor: pointer; text-decoration: none; display: inline-block; }
-.fu .demo-btn:hover { background: #000; }
-.fu .demo-btn[hidden], .fu .demo-reset[hidden] { display: none; }
-.fu .demo-reset { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 4px 0; text-decoration: underline; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) {
-.fu .dots circle { transition: none; } }
-@media (max-width: 600px) {
-.fu .demo-nav li { flex-direction: column; gap: 4px; padding: 10px 4px; font-size: 11px; text-align: center; }
-.fu .demo-body { padding: 16px; }
-.fu .pane .st { font-size: 17px; }
-.fu .demo-btn { width: 100%; text-align: center; }
-.fu .demo.on .pane { min-height: 132px; }
-}
-/* v1.8 정리판 : 세 화면, 막대 하나 */
-.fu .demo .pane { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.55; letter-spacing: -.01em; }
-.fu .demo.on .pane { min-height: 84px; }
-.fu .fig .fu-row { display: flex; flex-direction: column; gap: 4px; }
-.fu .fig .nl { font-size: 14px; font-weight: 600; color: var(--fg); }
-.fu .fig .nl em { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 4px; }
-.fu .fig .fu-num { font-size: 30px; }
-.fu .fig .bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #e4e4ec; }
-.fu .fig .bar i { display: block; height: 100%; transition: width .6s ease; }
-.fu .fig .bar .b1 { width: 42.42%; background: #5a48b8; }
-.fu .fig .bar .b2 { width: 35.35%; background: #b9aeea; }
-.fu .demo.on[data-step="1"] .bar .b2, .fu .demo.on[data-step="2"] .bar .b2 { width: 0; }
-.fu .demo.on[data-step="2"] .fig { opacity: .4; }
-.fu .demo-nav { grid-template-columns: repeat(3, 1fr); }
-.fu .fold { border-top: 1px solid var(--line); padding-top: 20px; }
-.fu .fold > summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--purple-ink); }
-.fu .fold[open] > summary { margin-bottom: 16px; }
-@media (max-width: 600px) {
-.fu .demo .pane { font-size: 16px; }
-.fu .demo.on .pane { min-height: 104px; } }
-@media (prefers-reduced-motion: reduce) {
-.fu .fig .bar i { transition: none; } }
-.fu .recap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; align-items: center; border: 1px solid #dcd5f6; border-radius: 16px; background: #fff; padding: 24px; }
-.fu .demo-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--line); background: #f3f1fa; }
-.fu .recap-t { margin: 0; font-size: 16px; line-height: 1.7; color: #2b2740; }
-.fu .guide .pc { font-size: 13px; color: var(--sub); margin-left: 6px; }
-@media (max-width: 720px) {
-.fu .recap { grid-template-columns: 1fr; padding: 18px; } }
-/* v2.6 Syntitan 자세히 알아보기 카드 : 도착 페이지(cubig.ai/ko/syntitan) 첫 화면 문장을 그대로 옮겨 이어짐을 보여 줌 */
-.fu .learn-vis { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 34px 32px; text-decoration: none; color: var(--fg);
-  background: radial-gradient(120% 90% at 85% 10%, #e9e3fb 0%, rgba(233,227,251,0) 60%), linear-gradient(160deg, #faf9fe 0%, var(--purple-soft) 100%); min-height: 240px; }
-.fu .learn-logo { width: 132px; height: auto; display: block; }
-.fu .learn-h { font-size: clamp(20px, 2.4vw, 25px); font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
-.fu .learn-h em { font-style: normal; color: var(--purple-ink); }
-.fu .learn-s { font-size: 13px; color: var(--sub); }
-.fu .learn-vis:hover .learn-h { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-/* v1.6, v1.7 */
-.fu .steps .fu-num .nl { display: block; font-size: 14px; font-weight: 600; color: var(--fg); margin-bottom: 1px; }
-.fu .steps .fu-num + .fu-num { margin-top: 6px; }
-.fu .sub-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; }
-.fu .sub-links a, .fu .tlink { color: var(--purple-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(90,72,184,.35); }
-.fu .sub-links a:hover, .fu .tlink:hover { border-bottom-color: var(--purple-ink); }
-.fu .fu-sec { display: flex; flex-direction: column; gap: 12px; }
-.fu .steps { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.fu .steps li { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
-.fu .steps .sn { font-size: 13px; font-weight: 600; color: var(--purple-ink); }
-.fu .steps .st { font-size: 17px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em; }
-.fu .steps .sd { font-size: 15px; color: var(--muted); line-height: 1.6; }
-.fu .steps .fu-num { font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; color: var(--purple-ink); line-height: 1.25; }
-.fu .steps .fu-num.warn { color: #c2542d; }
-.fu .steps .fu-num span { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-.fu .steps li.key { background: var(--purple-soft); border-color: #dcd5f6; }
-.fu .judge { margin: 0; padding: 16px 18px; border-left: 3px solid var(--purple); background: var(--purple-soft); border-radius: 0 10px 10px 0; font-size: 16px; line-height: 1.7; color: #2b2740; }
-.fu .eg-tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--purple-ink); background: var(--purple-soft); padding: 2px 10px; border-radius: 999px; margin-bottom: 8px; }
-.fu .guide { margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
-.fu .more-t { margin: 0; font-size: 14px; font-weight: 600; color: var(--sub); border-top: 1px solid var(--line); padding-top: 28px; }
-.fu > .check { box-shadow: none; }
-@media (max-width: 600px) {
-.fu .steps { grid-template-columns: 1fr; }
-.fu .steps li { padding: 16px; }
-}
-
-/* v3.2 공용 틀과 맞춤 */
-.fu { display: flex; flex-direction: column; gap: 48px; padding: 56px 0 88px; color: var(--fg); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
-main .fu p, :lang(ko) main .fu p { max-width: none; }
-.fu [hidden] { display: none !important; }
-.fu .sec-p { max-width: 60ch; }
-.fu h2 { margin: 0; }
-.d-hero .fu-sub { margin-top: 10px; font-size: 14px; color: var(--h-mute, #6b6b76); }
-@media (max-width: 600px) { .fu { gap: 36px; padding: 36px 0 64px; } .fu .request .acts > * { flex: 1 1 100%; } }
-
-
-/* v3.3 (2026-12-14) 현세의 눈·design-eye 검수 반영(문구·요소 삭제 없이 겉모습만): 같은 페이지 이동 도착 위치, 영상 재생 전 막대 숨김, 첫 화면 글만, 버튼 44px 한 단계, 소제목 굵기 500, 라벨 알약 → 글자 라벨, 손톱 선 제거, 질문 보기 폭 고정, 흐린 글자 대비, 줄바꿈, 카드 여백·모서리, 썸네일 한 줄 */
-.fu [id], .fu .request { scroll-margin-top: 136px; }
-.fu { --sub: #6b6b76; }
-.fu p, .fu li { text-wrap: pretty; }
-.d-hero .with { text-wrap: balance; }
-/* 영상: 재생 전엔 브라우저 막대 없이 가운데 재생 버튼, 누르면 막대 표시 */
-.fu .vwrap { position: relative; }
-.fu .vplay { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 50%; border: 0; background: rgba(28,28,28,.82); cursor: pointer; display: grid; place-items: center; box-shadow: 0 8px 24px -8px rgba(22,22,26,.45); }
-.fu .vplay i { width: 0; height: 0; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; margin-left: 5px; }
-.fu .vplay:hover { background: #000; }
-.fu .vplay[hidden] { display: none; }
-/* 버튼 한 단계(공용 .d-btn과 같은 44px·15px·500·6px) */
-.fu .cta, .fu .ghost { min-height: 44px; padding: 0 20px; font-size: 15px; font-weight: 500; border-radius: 6px; line-height: 1.3; }
-.fu .ghost { border-color: var(--line); }
-.fu .chev { min-height: 36px; min-width: 104px; justify-content: center; padding: 0 14px; font-weight: 500; background: #fff; color: var(--ink); border: 1px solid var(--line); }
-/* 제목 굵기 = 공용 틀과 같은 500, 위계는 크기로 */
-.fu .sec-t, .fu .press-t, .fu .check-t, .fu .learn-h { font-weight: 500; }
-/* 라벨 알약 → 글자 라벨(문구는 그대로) */
-.fu .sec-k { background: none; padding: 0; border-radius: 0; font-size: 13px; color: var(--purple-ink); }
-/* 손톱 선 제거 */
-.fu .last, .fu .judge { border-left: 0; border: 1px solid #dcd5f6; border-radius: 10px; }
-/* 카드 안쪽 여백 24(모바일 18)·모서리 16·테두리 한 색 */
-.fu .recap, .fu .request, .fu .check, .fu .press, .fu .demo-video, .fu .viewer { border-radius: 16px; }
-.fu .recap { border-color: var(--line); padding: 24px; }
-.fu .request { padding: 24px; }
-.fu .check-head { padding: 24px; }
-.fu .check-body { padding: 24px; }
-.fu .learn-vis { padding: 24px; }
-.fu .press-txt { padding: 24px; }
-/* 펼친 질문: 넓은 화면에서는 예시 | 다섯 문항 두 칸 */
-@media (min-width: 1024px) {
-  .fu #check-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 40px; align-items: start; }
-  .fu #check-text > .guide, .fu #check-text > .last { grid-column: 1 / -1; }
-  .fu #check-text > .example, .fu #check-text > .fu-note { grid-column: 1; }
-  .fu #check-text > .qs { grid-column: 2; grid-row: 2 / span 2; margin-top: 0 !important; }
-}
-/* 소개서 썸네일: 태블릿·PC에서 9장 한 줄 */
-@media (min-width: 601px) { .fu .thumb { width: calc((100% - 64px) / 9); } }
-@media (max-width: 600px) {
-  .fu .recap, .fu .request, .fu .check-head, .fu .check-body, .fu .learn-vis, .fu .press-txt { padding: 18px; }
-  .fu .vplay { width: 60px; height: 60px; }
-}
-/* v3.4 (2026-12-14) 첫 화면 오른쪽 = Syntitan 소개서 표지(현세 B안). 표지가 16:9라 공용 16:10 틀에서 좌우가 잘리지 않게 비율을 이미지에 맞춤 */
-.d-hero__ph.fu-cover { aspect-ratio: 16 / 9; background: #120f1e; }
-.d-hero__ph.fu-cover img { object-fit: contain; }
-/* 태블릿에서 공용 틀은 사진을 글 위로 올리지만, 이 페이지는 감사 문구·버튼이 먼저 보이게 글 다음에 둠 */
-.d-hero__in .d-hero__ph.fu-cover { order: 1; }
-
-/* v3.5 (2026-12-14) 글자·간격 정리(현세): 문구·요소는 그대로, 크기·행간·간격만 단계로.
-   글자 8단계 = 구간 제목 28(모바일 22) · 카드 제목 22(19) · 결과 숫자 30 · 본문 16/160% · 보조 15/160% · 각주 14/150% · 라벨 13/150% · 버튼 15
-   간격 = 라벨→제목 8 · 제목→설명 12 · 설명→목록 16 · 내용→버튼 24 · 구간 제목→내용 20 · 블록 사이 48(36) · '더 보기'→카드 16 */
-.fu .sec-t, .fu .check-t { font-size: clamp(22px, 3vw, 28px); line-height: 1.25; }
-.fu .press-t, .fu .learn-h { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.35; }
-.fu .fig .fu-num { font-weight: 500; }
-.fu .recap-t, .fu .sec-p, .fu .ask li, .fu .example, .fu .qs p, .fu .last { font-size: 16px; line-height: 1.6; }
-.fu .guide, .fu .check-s { font-size: 15px; line-height: 1.6; }
-.fu .fu-note, .d-hero .fu-sub, .fu .guide .pc { font-size: 14px; line-height: 1.5; }
-.fu .sec-k, .fu .check-k, .fu .eg-tag, .fu .more-t { font-size: 13px; line-height: 1.5; }
-.fu .qs .fu-n { font-size: 16px; line-height: 1.6; }
-.fu .full { font-size: 13px; }
-/* 카드 안 간격 */
-.fu .request .sec-k + * { margin-top: -4px; }
-.fu .request .ask { margin: 4px 0 0; }
-.fu .request .acts { margin-top: 12px; }
-.fu .press-txt { gap: 8px; }
-.fu .press-txt .acts { margin-top: 16px; }
-.fu .deck-head .sec-p { margin-top: 4px; }
-.fu .fu-sec > .sec-t, .fu .deck-head { margin-bottom: 8px; }
-.fu .check-head { row-gap: 8px; }
-.fu .check-body { gap: 24px; }
+/* 이어 볼 내용 */
+.fu .press2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-top: 28px; }
+.fu .press2 article { display: flex; flex-direction: column; gap: 6px; }
+.fu .press-img { display: block; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+.fu .press-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.fu .press2 h3 { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -.02em; }
+main .fu p.links { display: flex; gap: 20px; font-size: 16px; margin-top: 4px; }
+.fu .check { margin-top: 64px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.fu .check-head { width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; background: #fff; border: 0; padding: 26px 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; }
+.fu .check-head:hover { background: #fcfbff; }
+.fu .check-t { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -.02em; }
+.fu .check-s { grid-column: 1; font-size: 16px; color: var(--muted); }
+.fu .chev { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 112px; min-height: 44px; font-size: 15px; font-weight: 500; border: 1px solid #c9cad1; border-radius: 8px; }
+.fu .chev i { font-style: normal; transition: transform .2s; }
+.fu .check-head[aria-expanded="true"] .chev i { transform: rotate(180deg); }
+.fu .check-body { border-top: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 24px; }
 .fu #check-text { display: flex; flex-direction: column; gap: 16px; }
-.fu #check-text > * { margin-top: 0 !important; margin-bottom: 0 !important; }
-.fu #check-text > .fu-note { margin-top: -8px !important; }
-@media (min-width: 1024px) { .fu #check-text { display: grid; row-gap: 16px; grid-template-rows: auto auto 1fr auto; } .fu #check-text > .fu-note { align-self: start; } }
-/* '더 보기'는 아래 카드에 붙임 */
-.fu .more-t { margin-bottom: -32px; }
-@media (max-width: 600px) { .fu .more-t { margin-bottom: -20px; } }
+.fu #check-text > * { margin-block: 0 !important; }
+.fu .guide { color: var(--muted); }
+.fu .example { padding: 20px 22px; background: #f7f7f9; border-radius: 12px; }
+.fu .eg-tag { font-size: 14px; font-weight: 600; color: var(--purple-ink); }
+.fu .qs { list-style: none; margin: 0; padding: 0; }
+.fu .qs li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.fu .qs .fu-n { color: var(--purple-ink); font-weight: 600; }
+.fu .blank { display: inline-block; min-width: 3.2em; border-bottom: 1.5px solid #9b9ba6; color: transparent; line-height: 1.2; }
+.fu .last { padding: 20px 22px; background: var(--purple-soft); border-radius: 12px; }
+.fu .copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.fu .copied { font-size: 15px; color: var(--purple-ink); }
+
+@media (max-width: 960px) {
+  .fu-s { padding: 72px 0; }
+  .fu .fu-two, .fu .faq, .fu .vid, .fu .deck, .fu .after { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .fu .faq-side { position: static; }
+  .fu .after { margin-top: 48px; gap: 16px; }
+}
+@media (max-width: 600px) {
+  .fu { font-size: 16px; }
+  .fu-s { padding: 60px 0; }
+  .fu-chat { padding: 20px; border-radius: 16px; }
+  main .fu-chat .bub { font-size: 16px; max-width: 90%; }
+  .fu .log-h { display: none; }
+  .fu .log-r { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; font-size: 15px; }
+  .fu .log-r:first-of-type { border-top: 1px solid var(--fg); }
+  .fu .log-r.hit { grid-template-columns: 1fr; gap: 6px; font-size: 16px; padding: 16px 14px; }
+  .fu .log-r em { display: inline; margin-left: 8px; }
+  main .fu p.log-n { padding: 12px 14px; font-size: 15px; }
+  .fu .log-n b { display: block; }
+  main .fu .mail p.mail-r { padding: 12px 18px; font-size: 15px; grid-template-columns: 64px minmax(0, 1fr); }
+  .fu .mail-b { padding: 18px 18px 22px; }
+  .fu .mail textarea, .fu .mail input:not([type="checkbox"]):not([type="submit"]) { font-size: 16px; }
+  .fu .ppl { padding: 20px 18px; }
+  .fu .ppl-t span { display: none; }
+  .fu .faq-list summary { font-size: 17px; padding: 18px 2px; }
+  .fu .faq-a { padding: 0 2px 24px; }
+  .fu .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fu .faq-rows > div { grid-template-columns: 1fr; gap: 2px; }
+  .fu .full { display: none; }
+  .fu .press2 { grid-template-columns: minmax(0, 1fr); }
+  .fu .check { margin-top: 48px; }
+  .fu .check-head { grid-template-columns: 1fr; padding: 20px 18px; }
+  .fu .chev { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; }
+  .fu .check-body { padding: 20px 18px; }
+}
 </style>
 </head>
 <body data-strip="off" data-cta="#request" data-cta-label="우리 상황 검토 요청하기">
@@ -406,141 +307,204 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
 <div class="d-hero__in">
 <div class="d-hero__txt">
 <nav aria-label="이동 경로" class="crumb"><a href="https://cubig.ai/ko/events/">행사</a><span>›</span><a href="/ko/talkit-premium-webinar-2026/">토크아이티 프리미엄 웨비나</a><span>›</span><span>후속 안내</span></nav>
-<div class="tg">토크아이티 웨비나 · 큐빅 발표 보신 분께</div>
-<h1>웨비나에 함께해 주셔서 <br>감사합니다</h1>
-<div class="with">오늘 보신 내용은 실제 업무에도 적용해 보실 수 있습니다.</div>
-<div class="d-acts"><a class="d-btn" href="#request">우리 상황 검토 요청하기 ↓</a><a class="d-go" href="#try">오늘 본 사례 다시 보기 <i aria-hidden="true">↓</i></a></div>
-<p class="fu-sub">원본 데이터는 보내지 않으셔도 됩니다</p>
+<div class="tg">토크아이티 웨비나에 함께해 주셔서 감사합니다</div>
+<h1>남고 싶다는 고객에게 <br>해지 절차가 안내됐습니다</h1>
+<div class="with">방송에서 보신 장면입니다. 담당자가 직접 받았다면 “잠깐”이라는 말부터 들렸을 겁니다.</div>
+<div class="d-acts"><a class="d-btn" href="#scenes" data-tk="hero_scenes">우리 회사 문제 물어보기 ↓</a><a class="d-go" href="#try" data-tk="hero_case">방송에서 본 사례 <i aria-hidden="true">↓</i></a></div>
 </div>
-<a class="d-hero__ph fu-cover" href="#deck" aria-label="Syntitan 소개서 보기"><img src="/ko/agent-ready-data-webinar-2026/follow-up/syntitan/01.webp" alt="Syntitan 소개서 표지: AI에 쓸 데이터를 준비하고, AI 결과가 업무 기준에 맞는지 확인합니다" width="2880" height="1620" fetchpriority="high"></a>
+<div class="fu-chat">
+<p class="who">고객</p>
+<p class="bub me">보험료 내기가 <mark>잠깐</mark> 어려운데, <mark>해지 말고</mark> 다른 방법이 있을까요?</p>
+<p class="who r">AI 상담</p>
+<p class="bub ai">해지 환급금 절차를 안내해 드리겠습니다.</p>
+<p class="who">고객</p>
+<p class="bub me last">해지하겠다는 말이 아니었는데요…</p>
+<p class="src">방송에서 소개한 가상 예시를 바탕으로 재구성</p>
+</div>
 </div>
 </div>
 </section>
+
+<section class="fu fu-s fu-white" id="why" aria-labelledby="why-t">
+<div class="wrap fu-two">
+  <div class="fu-txt">
+    <h2 class="fu-h" id="why-t">상담 기록을 열어 보면<br>이유가 보입니다</h2>
+    <p>해지를 묻는 기록은 많은데, 보험료를 잠깐 미루고 싶다는 기록은 거의 없습니다. 이런 문의에는 납입 유예부터 안내해야 한다는 것도 담당자만 알고 있었습니다.</p>
+    <p>모델을 바꿔도 기록이 그대로면 같은 일이 또 생길 수 있습니다. 그래서 이 업무에 어떤 사례와 기준이 빠졌는지부터 찾습니다.</p>
+  </div>
+  <figure class="log">
+    <div class="log-h"><span>고객이 한 말</span><span>기록된 유형</span></div>
+    <div class="log-r"><span>해지하면 얼마를 돌려받나요?</span><b>해지</b></div>
+    <div class="log-r"><span>해지 서류는 어디로 보내면 되나요?</span><b>해지</b></div>
+    <div class="log-r"><span>해지 환급금은 언제 들어오나요?</span><b>해지</b></div>
+    <div class="log-r"><span>해지 신청은 어디에서 하나요?</span><b>해지</b></div>
+    <div class="log-r hit"><span>보험료 내기가 잠깐 어려운데, 해지 말고 다른 방법이 있을까요?</span><b>납입 유예<em>비슷한 기록이 거의 없음</em></b></div>
+    <p class="log-n"><b>담당자만 알던 기준</b>잠깐 어렵다고 하면 납입 유예부터 안내</p>
+    <figcaption>※ 설명을 위해 만든 가상 기록</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="fu fu-s fu-dark" id="scenes" aria-labelledby="scenes-t">
 <div class="wrap">
-<div class="fu">
-  <section class="fu-sec" id="try" aria-labelledby="proof-t">
-    <h2 class="sec-t" id="proof-t">오늘 본 사례 다시 보기</h2>
-    <div class="vwrap"><video class="demo-video" id="demo-video" muted playsinline preload="none" poster="/ko/agent-ready-data-webinar-2026/follow-up/demo-poster.jpg" aria-label="발표에서 보신 Syntitan 시연 영상, 소리 없음">
+  <div class="fu-two top">
+    <div class="fu-txt">
+      <h2 class="fu-h" id="scenes-t">“이거 우리 얘기인데”<br>싶은 말이 있으신가요?</h2>
+      <p>하나 골라 주시면 그대로 옮겨 적어 드립니다.</p>
+      <div class="says">
+        <button class="say" type="button" data-scene="quote" aria-pressed="false"><span class="say-q">“AI 구축 견적을 받았는데, 데이터 전처리 비용이 적절한지 모르겠어요.”</span><i aria-hidden="true"></i><span class="say-a"><span>얼마가 맞는지 따지기 전에, 맡길 업무에 데이터가 어디까지 필요한지부터 정하면 견적을 볼 기준이 생깁니다.</span></span></button>
+        <button class="say" type="button" data-scene="rare" aria-pressed="false"><span class="say-q">“가끔 들어오는 문의는 자꾸 엉뚱한 유형으로 분류돼요.”</span><i aria-hidden="true"></i><span class="say-a"><span>전체 점수만 봐서는 가끔 들어오는 문의에서 생긴 실수가 잘 보이지 않습니다. 사례가 적은 유형만 따로 떼어 봐야 합니다.</span></span></button>
+        <button class="say" type="button" data-scene="monthly" aria-pressed="false"><span class="say-q">“매달 새 항목이 들어와서, 지난달에 한 일을 또 하고 있어요.”</span><i aria-hidden="true"></i><span class="say-a"><span>전부 다시 하지 않으셔도 됩니다. 그대로 쓸 기준과 새로 정할 기준부터 나눠 봅니다.</span></span></button>
+        <button class="say" type="button" data-scene="recheck" aria-pressed="false"><span class="say-q">“AI에 맡겼는데, 결국 사람이 하나하나 다시 보고 있어요.”</span><i aria-hidden="true"></i><span class="say-a"><span>사람이 다시 손본 사례 하나를 짚어 보면, 데이터에 어떤 기준이 빠져 있었는지 찾아볼 수 있습니다.</span></span></button>
+      </div>
+      <p class="fu-note">※ 방송 내용과 사전 질문을 바탕으로 재구성한 문장</p>
+    </div>
+    <div class="mail" id="request">
+      <p class="mail-r"><span>받는 사람</span>큐빅 담당자</p>
+      <div class="mail-b">
+        <div id="hsform" hidden></div>
+        <div id="mailform">
+          <label for="ask-text">지금 막혀 있는 업무</label>
+          <textarea id="ask-text" rows="4" maxlength="130" placeholder="예) 환불 문의는 AI가 답해도 결국 사람이 다시 확인합니다."></textarea>
+          <div class="duo">
+            <div><label for="ask-org">회사</label><input id="ask-org" type="text" maxlength="30" autocomplete="organization"></div>
+            <div><label for="ask-name">성함</label><input id="ask-name" type="text" maxlength="20" autocomplete="name"></div>
+          </div>
+          <a class="cta" id="ask-go" href="mailto:contact@cubig.ai">메일로 보내기</a>
+          <p>적으신 내용이 담긴 메일 창이 열립니다. 열리지 않으면 <button class="ask-copy" id="ask-copy" type="button">내용 복사하기</button>를 눌러 contact@cubig.ai로 보내 주세요. <span id="copied-ask" aria-live="polite"></span></p>
+        </div>
+        <p class="mail-n">한 줄이면 충분합니다. 원본 데이터는 보내지 않으셔도 됩니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="after">
+    <p class="after-t">큐빅 담당자가 읽고 연락드립니다.<br>그때 이런 것부터 함께 봅니다.</p>
+    <ul>
+      <li>어떤 작업이 필요한지</li>
+      <li>지금 있는 자료를 얼마나 쓸 수 있는지</li>
+      <li>나아졌는지를 무엇으로 확인할지</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="fu fu-s" id="try" aria-labelledby="proof-t">
+<div class="wrap">
+  <div class="fu-two">
+    <div class="fu-txt">
+      <span class="sec-k">방송에서 본 사례</span>
+      <h2 class="fu-h" id="proof-t">35명을 더 찾았고,<br>29명을 더 잘못 짚었습니다</h2>
+      <p>통신사를 떠날 고객을 미리 찾아보는 실험이었습니다. 데이터를 보완하니 놓치던 35명이 보였지만, 떠날 생각이 없던 29명도 명단에 올라왔습니다.</p>
+      <p>그 29명에게도 누군가는 전화를 걸어야 합니다. 그래서 점수가 올랐다는 말로 끝내지 않고, 우리 팀이 하루에 몇 명까지 전화할 수 있는지를 먼저 여쭤봅니다.</p>
+    </div>
+    <figure class="ppl" id="ppl">
+      <p class="ppl-t">실제로 떠난 고객 99명 <span>점 하나가 한 명</span></p>
+      <svg class="dots" viewBox="0 0 560 140" aria-hidden="true"><circle class="a" cx="14" cy="14" r="9"/><circle class="a" cx="42" cy="14" r="9"/><circle class="a" cx="70" cy="14" r="9"/><circle class="a" cx="98" cy="14" r="9"/><circle class="a" cx="126" cy="14" r="9"/><circle class="a" cx="154" cy="14" r="9"/><circle class="a" cx="182" cy="14" r="9"/><circle class="a" cx="210" cy="14" r="9"/><circle class="a" cx="238" cy="14" r="9"/><circle class="a" cx="266" cy="14" r="9"/><circle class="a" cx="294" cy="14" r="9"/><circle class="a" cx="322" cy="14" r="9"/><circle class="a" cx="350" cy="14" r="9"/><circle class="a" cx="378" cy="14" r="9"/><circle class="a" cx="406" cy="14" r="9"/><circle class="a" cx="434" cy="14" r="9"/><circle class="a" cx="462" cy="14" r="9"/><circle class="a" cx="490" cy="14" r="9"/><circle class="a" cx="518" cy="14" r="9"/><circle class="a" cx="546" cy="14" r="9"/><circle class="a" cx="14" cy="42" r="9"/><circle class="a" cx="42" cy="42" r="9"/><circle class="a" cx="70" cy="42" r="9"/><circle class="a" cx="98" cy="42" r="9"/><circle class="a" cx="126" cy="42" r="9"/><circle class="a" cx="154" cy="42" r="9"/><circle class="a" cx="182" cy="42" r="9"/><circle class="a" cx="210" cy="42" r="9"/><circle class="a" cx="238" cy="42" r="9"/><circle class="a" cx="266" cy="42" r="9"/><circle class="a" cx="294" cy="42" r="9"/><circle class="a" cx="322" cy="42" r="9"/><circle class="a" cx="350" cy="42" r="9"/><circle class="a" cx="378" cy="42" r="9"/><circle class="a" cx="406" cy="42" r="9"/><circle class="a" cx="434" cy="42" r="9"/><circle class="a" cx="462" cy="42" r="9"/><circle class="a" cx="490" cy="42" r="9"/><circle class="a" cx="518" cy="42" r="9"/><circle class="a" cx="546" cy="42" r="9"/><circle class="a" cx="14" cy="70" r="9"/><circle class="a" cx="42" cy="70" r="9"/><circle class="b" cx="70" cy="70" r="9"/><circle class="b" cx="98" cy="70" r="9"/><circle class="b" cx="126" cy="70" r="9"/><circle class="b" cx="154" cy="70" r="9"/><circle class="b" cx="182" cy="70" r="9"/><circle class="b" cx="210" cy="70" r="9"/><circle class="b" cx="238" cy="70" r="9"/><circle class="b" cx="266" cy="70" r="9"/><circle class="b" cx="294" cy="70" r="9"/><circle class="b" cx="322" cy="70" r="9"/><circle class="b" cx="350" cy="70" r="9"/><circle class="b" cx="378" cy="70" r="9"/><circle class="b" cx="406" cy="70" r="9"/><circle class="b" cx="434" cy="70" r="9"/><circle class="b" cx="462" cy="70" r="9"/><circle class="b" cx="490" cy="70" r="9"/><circle class="b" cx="518" cy="70" r="9"/><circle class="b" cx="546" cy="70" r="9"/><circle class="b" cx="14" cy="98" r="9"/><circle class="b" cx="42" cy="98" r="9"/><circle class="b" cx="70" cy="98" r="9"/><circle class="b" cx="98" cy="98" r="9"/><circle class="b" cx="126" cy="98" r="9"/><circle class="b" cx="154" cy="98" r="9"/><circle class="b" cx="182" cy="98" r="9"/><circle class="b" cx="210" cy="98" r="9"/><circle class="b" cx="238" cy="98" r="9"/><circle class="b" cx="266" cy="98" r="9"/><circle class="b" cx="294" cy="98" r="9"/><circle class="b" cx="322" cy="98" r="9"/><circle class="b" cx="350" cy="98" r="9"/><circle class="b" cx="378" cy="98" r="9"/><circle class="b" cx="406" cy="98" r="9"/><circle class="b" cx="434" cy="98" r="9"/><circle class="b" cx="462" cy="98" r="9"/><circle class="c" cx="490" cy="98" r="9"/><circle class="c" cx="518" cy="98" r="9"/><circle class="c" cx="546" cy="98" r="9"/><circle class="c" cx="14" cy="126" r="9"/><circle class="c" cx="42" cy="126" r="9"/><circle class="c" cx="70" cy="126" r="9"/><circle class="c" cx="98" cy="126" r="9"/><circle class="c" cx="126" cy="126" r="9"/><circle class="c" cx="154" cy="126" r="9"/><circle class="c" cx="182" cy="126" r="9"/><circle class="c" cx="210" cy="126" r="9"/><circle class="c" cx="238" cy="126" r="9"/><circle class="c" cx="266" cy="126" r="9"/><circle class="c" cx="294" cy="126" r="9"/><circle class="c" cx="322" cy="126" r="9"/><circle class="c" cx="350" cy="126" r="9"/><circle class="c" cx="378" cy="126" r="9"/><circle class="c" cx="406" cy="126" r="9"/><circle class="c" cx="434" cy="126" r="9"/><circle class="c" cx="462" cy="126" r="9"/><circle class="c" cx="490" cy="126" r="9"/><circle class="c" cx="518" cy="126" r="9"/></svg>
+      <ul class="lg"><li><i class="a"></i>전에도 찾은 42명</li><li><i class="b"></i>보완 뒤 더 찾은 35명</li><li><i class="c"></i>아직 놓친 22명</li></ul>
+      <p class="ppl-t">떠난다고 잘못 짚은 고객 37명</p>
+      <svg class="dots" viewBox="0 0 560 56" aria-hidden="true"><circle class="d" cx="14" cy="14" r="9"/><circle class="d" cx="42" cy="14" r="9"/><circle class="d" cx="70" cy="14" r="9"/><circle class="d" cx="98" cy="14" r="9"/><circle class="d" cx="126" cy="14" r="9"/><circle class="d" cx="154" cy="14" r="9"/><circle class="d" cx="182" cy="14" r="9"/><circle class="d" cx="210" cy="14" r="9"/><circle class="e" cx="238" cy="14" r="9"/><circle class="e" cx="266" cy="14" r="9"/><circle class="e" cx="294" cy="14" r="9"/><circle class="e" cx="322" cy="14" r="9"/><circle class="e" cx="350" cy="14" r="9"/><circle class="e" cx="378" cy="14" r="9"/><circle class="e" cx="406" cy="14" r="9"/><circle class="e" cx="434" cy="14" r="9"/><circle class="e" cx="462" cy="14" r="9"/><circle class="e" cx="490" cy="14" r="9"/><circle class="e" cx="518" cy="14" r="9"/><circle class="e" cx="546" cy="14" r="9"/><circle class="e" cx="14" cy="42" r="9"/><circle class="e" cx="42" cy="42" r="9"/><circle class="e" cx="70" cy="42" r="9"/><circle class="e" cx="98" cy="42" r="9"/><circle class="e" cx="126" cy="42" r="9"/><circle class="e" cx="154" cy="42" r="9"/><circle class="e" cx="182" cy="42" r="9"/><circle class="e" cx="210" cy="42" r="9"/><circle class="e" cx="238" cy="42" r="9"/><circle class="e" cx="266" cy="42" r="9"/><circle class="e" cx="294" cy="42" r="9"/><circle class="e" cx="322" cy="42" r="9"/><circle class="e" cx="350" cy="42" r="9"/><circle class="e" cx="378" cy="42" r="9"/><circle class="e" cx="406" cy="42" r="9"/><circle class="e" cx="434" cy="42" r="9"/><circle class="e" cx="462" cy="42" r="9"/></svg>
+      <ul class="lg"><li><i class="d"></i>전에도 잘못 짚은 8명</li><li><i class="e"></i>보완 뒤 더 잘못 짚은 29명</li></ul>
+      <p class="ppl-s">전화할 고객 <b>50명</b>에서 <b>114명</b>으로</p>
+    </figure>
+  </div>
+  <p class="fu-note wide">※ 공개 데이터(UCI 이란 통신사 고객 이탈, 평가 가입자 630명)에 Syntitan Model Performance와 로지스틱 회귀를 적용한 실험으로, 해당 평가 조건에 한정된 결과</p>
+  <div class="fu-two vid">
+    <div class="vwrap"><video class="demo-video" id="demo-video" muted playsinline preload="none" poster="demo-question.webp" aria-label="방송에서 보신 Syntitan 시연 영상, 소리 없음">
       <source src="/ko/agent-ready-data-webinar-2026/follow-up/demo.mp4" type="video/mp4">
     </video><button class="vplay" id="vplay" type="button" aria-label="시연 영상 재생"><i aria-hidden="true"></i></button></div>
-    <div class="recap">
-      <div class="fig">
-        <div class="fu-row">
-          <span class="nl">미리 찾아낸 이탈 가입자 <em>실제 이탈 99명 중</em></span>
-          <span class="fu-num">42명 → 77명</span>
-          <span class="bar" aria-hidden="true"><i class="b1"></i><i class="b2"></i></span>
+    <div class="fu-txt">
+      <h3 class="fu-h3">이 숫자가 나온 과정,<br>1분 30초로 다시 보기</h3>
+      <p>방송에서 보신 Syntitan 시연입니다. 소리 없이 자막으로 보실 수 있습니다.</p>
+      <p><a class="tlink" data-tk="syntitan_sample" href="https://syntitan.ai/model-ready/new?kind=sample" target="_blank" rel="noopener">샘플 데이터로 직접 눌러 보기 ↗</a><span class="pc">로그인 없이 열립니다. 방송 실험과는 다른 데이터이고, PC에서 보시면 편합니다.</span></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="fu fu-s fu-white" aria-labelledby="faq-t">
+<div class="wrap faq" id="faq">
+    <div class="faq-side">
+      <h2 class="fu-h" id="faq-t">미리 보내 주신<br>질문에 답해 드립니다</h2>
+      <p>사전 질문을 비슷한 것끼리 모았습니다.</p>
+      <p><a class="tlink" href="#request" data-tk="faq_request">여기 없는 질문 남기기 ↑</a></p>
+    </div>
+    <div class="faq-list">
+      <details data-faq="ratio" open>
+        <summary><span>합성데이터는 얼마나 섞고, 품질은 어떻게 확인하나요?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a">
+          <p class="faq-lead">모든 업무에 맞는 비율이 정해져 있지는 않습니다.</p>
+          <p>사례가 부족한 유형부터 채우고, 원본 데이터의 분포와 모델 성능을 보면서 얼마나 더할지 정합니다. 원본이 아주 적은 유형은 비슷한 표현이 되풀이되기 쉬워서, 건수만 늘리지 말고 유형별 결과를 함께 보셔야 합니다. 품질은 네 가지로 확인합니다.</p>
+          <dl class="faq-grid">
+            <div><dt>정합성</dt><dd>원본과 앞뒤가 맞는지</dd></div>
+            <div><dt>다양성</dt><dd>비슷한 사례만 되풀이되지 않는지</dd></div>
+            <div><dt>유효성</dt><dd>업무에 쓸모가 있는지</dd></div>
+            <div><dt>안전성</dt><dd>개인정보 노출 위험이 낮은지</dd></div>
+          </dl>
         </div>
-        <div class="fu-row">
-          <span class="nl">이탈로 잘못 분류한 가입자</span>
-          <span class="fu-num warn">8명 → 37명</span>
+      </details>
+      <details data-faq="false_alarm">
+        <summary><span>오경보가 함께 늘면 어디까지 감수해야 하나요?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a">
+          <p class="faq-lead">팀이 하루에 몇 명까지 확인할 수 있는지부터 정해 두시면 좋습니다.</p>
+          <p>위 사례에서는 찾아낸 이탈 가입자와 잘못 분류한 가입자가 함께 늘어, 연락할 명단이 50명에서 114명이 됐습니다. 이탈 한 명을 놓치는 손실이 큰 팀에는 이득일 수 있지만, 상담 인력이 빠듯한 팀에는 부담이 됩니다. 감당할 수 있는 인원 안에서 실제 이탈을 더 많이 찾아내는지 비교해 보세요.</p>
         </div>
-      </div>
-      <p class="recap-t">데이터를 보완하자 이탈 가입자를 더 많이 찾아냈지만 잘못 분류한 가입자도 늘었습니다. 그래서 실제 업무에서는 무엇을 우선할지부터 함께 정합니다.</p>
-    </div>
-    <p class="fu-note">※ 공개 데이터(UCI 이란 통신사 고객 이탈, 평가 가입자 630명)에 Syntitan Model Performance와 로지스틱 회귀를 적용한 실험으로, 해당 평가 조건에 한정된 결과</p>
-    <p class="guide"><a class="tlink" href="https://syntitan.ai/model-ready/new?kind=sample" target="_blank" rel="noopener">Syntitan 샘플로 직접 해 보기 ↗</a> <span class="pc">발표 실험과 다른 예시 데이터, PC 화면 권장</span></p>
-  </section>
-
-  <section class="request" id="request" aria-labelledby="request-t">
-    <span class="sec-k">우리 상황 검토 요청하기</span>
-    <h2 class="sec-t" id="request-t">어디에서 막혔는지 말씀해 주세요</h2>
-    <p class="sec-p">아래 둘 중 해당하는 내용을 적어 보내 주시면 큐빅 담당자가 확인한 뒤 연락드립니다. 필요한 작업, 활용할 수 있는 기존 자료, 개선 효과를 확인할 기준을 함께 검토하겠습니다.</p>
-    <ul class="ask" id="ask">
-      <li>AI 도입을 준비하고 계신다면 : 데이터 정비 견적이나 준비 과정에서 막힌 부분</li>
-      <li>이미 AI를 운영하고 계신다면 : 사람이 반복해서 확인하거나 다시 처리하는 업무</li>
-    </ul>
-    <div id="hsform"></div>
-    <div class="acts" id="request-fallback">
-      <button class="ghost" id="copy-ask" type="button">1. 적을 내용 복사하기</button>
-      <a class="cta" href="https://cubig.ai/ko/contact/" target="_blank" rel="noopener">2. 문의 화면에 붙여 넣기 ↗</a>
-    </div>
-    <span class="copied" id="copied-ask" aria-live="polite"></span>
-  </section>
-
-  <section class="press learn" id="learn" aria-labelledby="learn-t">
-    <a class="learn-vis" href="https://cubig.ai/ko/syntitan/" target="_blank" rel="noopener" aria-label="Syntitan 소개 페이지 열기">
-      <img class="learn-logo" src="/ko/agent-ready-data-webinar-2026/follow-up/syntitan-logo.svg" alt="Syntitan">
-      <span class="learn-h">AI 업무에 맞게 데이터를 보완하고,<br><em>같은 조건</em>에서 결과를 비교합니다.</span>
-    </a>
-    <div class="press-txt">
-      <span class="sec-k">아직 업무 한 건이 정해지지 않았다면</span>
-      <h2 class="press-t" id="learn-t">Syntitan으로 무엇을 할 수 있는지<br>먼저 살펴보세요</h2>
-      <div class="acts">
-        <a class="ghost" href="https://cubig.ai/ko/syntitan/" target="_blank" rel="noopener">Syntitan 자세히 알아보기 ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <article class="check" id="check">
-    <button class="check-head" id="check-toggle" type="button" aria-expanded="false" aria-controls="check-body">
-      <span class="check-k">혼자 먼저 해 보기 · 가입도 제출도 없이</span>
-      <strong class="check-t">우리 업무 한 건 점검하기</strong>
-      <span class="check-s">업무가 바로 떠오르지 않을 때 팀 안에서 먼저 정리해 보는 질문 다섯 개</span>
-      <span class="chev"><span id="chev-label">질문 보기</span><i aria-hidden="true">▾</i></span>
-    </button>
-    <div class="check-body" id="check-body" hidden>
-        <div id="check-text">
-          <p class="guide" style="margin-bottom:14px">AI를 처음 도입한다면 아래 예시를 참고해 ① 대신 도입하려는 업무를 적고, ②와 ③만 답해 보셔도 충분합니다. 이미 운영 중이라면 다섯 문항 모두 답해 보세요.</p>
-          <p class="example"><span class="eg-tag">이미 AI를 운영 중인 팀의 예시</span><br>최근 AI에 맡겼다가 사람이 다시 처리해야 했던 사례를 떠올려 보세요. 예를 들어 고객은 객실 두 개 중 하나만 취소해 달라고 했는데, 예약 시스템은 전체 취소만 가능했습니다. 이때 기대한 결과는 두 예약을 유지하고 요청을 담당자에게 넘기는 겁니다. AI가 ‘접수했습니다’라고 답했더라도 예약 상태와 실제 이관 기록을 각각 확인해야 처리가 끝났는지 알 수 있습니다. 이제 같은 질문을 우리 팀 업무에 적용해 보세요.</p>
-                    <p class="fu-note" style="margin-top:10px">※ 이관 기록 : AI가 처리하지 못한 요청을 담당자에게 넘긴 기록</p>
-          <ol class="qs" style="margin-top:14px">
-            <li><span class="fu-n" aria-hidden="true">①</span><p><b>어떤 업무를 맡겼고, 사람이 어느 단계에서 다시 처리했나요?</b> 당시 요청과 AI의 답, 처리 결과를 한 사례만 적어 주세요.</p></li>
-            <li><span class="fu-n" aria-hidden="true">②</span><p><b>정확히 처리하려면 어떤 기준과 정보가 필요하고, 어떤 기록이 서로 연결돼 있어야 하나요?</b> 판단 근거가 되는 문서나 시스템은 어디에 있나요?</p></li>
-            <li><span class="fu-n" aria-hidden="true">③</span><p><b>어느 시점·버전의 자료를 누가 어디에서 쓰나요?</b> 업무상 반드시 남겨야 할 정보는 무엇이고, 외부나 모델로 전달할 수 있는 범위는 어디까지인가요?</p></li>
-            <li><span class="fu-n" aria-hidden="true">④</span><p><b>데이터를 보완한 뒤, 결과가 나아졌는지 무엇으로 확인할 수 있나요?</b> 같은 요청의 전후 결과와 실제 처리 기록은 물론, 기존에 정상 처리되던 사례에서 새로 생긴 오류도 확인해 주세요.</p></li>
-            <li><span class="fu-n" aria-hidden="true">⑤</span><p><b>자료·규정·모델은 언제 바뀌나요?</b> 기존 판단 중 유지할 기준, 사람 확인이 필요한 예외 조건, 재작업 담당자와 함께 소요 시간 변화(기존 작업 <span class="blank">___</span>시간, 변경 후 <span class="blank">___</span>시간)도 적어 주세요.</p></li>
-          </ol>
-          <p class="last" style="margin-top:18px"><b>팀에서 마지막으로 정할 기준은 하나입니다.</b> 다음 운영 때는 어디까지 자동으로 처리하고, 어떤 경우만 사람이 확인하면 될까요? 실제 업무를 함께 검토해 보고 싶다면, 원본 파일을 보내기 전에 적용하려는 업무와 지금 막혀 있는 문제부터 알려 주세요.</p>
+      </details>
+      <details data-faq="label_rule">
+        <summary><span>원본에 없던 분류 기준은 누가 정하나요?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a">
+          <p class="faq-lead">그 업무를 잘 아는 현업 담당자가 확정해야 합니다.</p>
+          <p>AI로 유형을 먼저 나눠 볼 수는 있지만, 그 결과는 초안입니다. 왜 그렇게 나눴는지 현업에서 실제 사례와 함께 확인한 뒤에 업무 기준으로 쓰셔야 합니다.</p>
         </div>
-      <div class="copyrow">
-        <button class="ghost" id="copy" type="button">질문 다섯 개 복사하기</button>
-        <a class="tlink" href="#request">큐빅에 검토 요청하기 ↑</a>
-        <span class="copied" id="copied" aria-live="polite"></span>
-      </div>
+      </details>
+      <details data-faq="monthly">
+        <summary><span>매달 새 항목이 생기면 처음부터 다시 해야 하나요?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a">
+          <p class="faq-lead">처음부터 다시 하지 않으셔도 됩니다. 항목이 어떻게 달라졌는지에 따라 할 일이 나뉩니다.</p>
+          <dl class="faq-rows">
+            <div><dt>뜻과 쓰임이 그대로인 항목</dt><dd>기존 기준을 이어 쓰기</dd></div>
+            <div><dt>값의 분포나 품질이 달라진 항목</dt><dd>기존 기준이 아직 맞는지 확인하기</dd></div>
+            <div><dt>새로 생긴 항목</dt><dd>현업과 기준을 새로 정하기</dd></div>
+          </dl>
+          <p>지금 Syntitan에서는 새 데이터를 다시 진단해 특성과 품질을 확인하고, 준비한 결과를 버전으로 남길 수 있습니다. 새 항목을 자동으로 찾아 주지는 않습니다. 바뀐 부분을 추적하고 지난 기준을 다시 쓰는 기능은 앞으로 더해 갈 계획입니다.</p>
+        </div>
+      </details>
+      <details data-faq="operation">
+        <summary><span>실제 운영에서 오분류가 늘지 않는지는 어떻게 확인하나요?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a">
+          <p class="faq-lead">운영에 넣기 전 평가 결과와 실제 운영 결과를 계속 나란히 놓고 봐야 합니다.</p>
+          <p>오분류를 어디까지 허용할지 미리 정해 두고, 새로 맞힌 건과 새로 틀린 건을 유형별로 함께 봐 주세요. 놓치면 안 되는 유형은 따로 챙겨 보시는 편이 좋습니다. 성능이 떨어졌다면 원인을 먼저 찾은 뒤 데이터를 보완하거나 모델을 다시 학습합니다.</p>
+        </div>
+      </details>
+      <details data-faq="small_data">
+        <summary><span>데이터가 적은 회사는 몇 건부터, 무엇부터 시작하나요?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a">
+          <p class="faq-lead">지금 가장 막혀 있는 업무 하나를 먼저 골라 주세요.</p>
+          <p>필요한 건수는 업무마다 달라서 딱 잘라 말씀드리기 어렵습니다. 건수만큼이나 실제 업무 상황이 잘 담긴 데이터인지가 중요합니다. 전담 인력이 없다면, 고른 업무의 데이터와 처리 기록부터 모아 두시면 됩니다.</p>
+        </div>
+      </details>
+      <details data-faq="privacy">
+        <summary><span>개인정보가 섞인 데이터는 무엇부터 관리해야 하나요?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a">
+          <p class="faq-lead">업무에 꼭 필요한 정보와 없어도 되는 정보부터 나눠 보세요.</p>
+          <p>예를 들어 반복 문의가 늘어난 이유를 볼 때는 같은 고객이 같은 주문으로 몇 번 문의했는지가 중요합니다. 이름과 전화번호는 없어도 될 때가 많습니다. 법에서 정한 관리 항목은 사내 개인정보 담당자와 꼭 함께 확인해 주세요.</p>
+        </div>
+      </details>
     </div>
-  </article>
+</div>
+</section>
 
-  <p class="more-t">더 보기</p>
-
-  <section class="press" id="feature" aria-label="전자신문 기획기사">
-    <a class="press-img" href="https://cubig.ai/ko/news/cubig-etnews-ai-agent-security/" target="_blank" rel="noopener">
-      <img src="press-agent-security.webp" alt="전자신문 기획기사, AI 비서가 해킹되면 내 정보는 어디까지 노출될까, 큐빅이 제시한 에이전트 보안 해법" width="1200" height="675" loading="lazy">
-    </a>
-    <div class="press-txt">
-      <span class="sec-k">전자신문 기획기사 · 2026. 12. 18</span>
-      <h2 class="press-t">원본은 기업 안에 두고,<br>AI 에이전트에는 필요한 데이터만</h2>
-      <div class="acts">
-        <a class="ghost" href="https://cubig.ai/ko/news/cubig-etnews-ai-agent-security/" target="_blank" rel="noopener">기사 요약 읽기 ↗</a>
-        <a class="ghost" href="https://www.etnews.com/20261218000322" target="_blank" rel="noopener">전자신문 원문 ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="press" id="interview" aria-label="전자신문 인터뷰">
-    <a class="press-img" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/" target="_blank" rel="noopener">
-      <img src="/ko/agent-ready-data-webinar-2026/follow-up/interview-thumb.webp" alt="전자신문 인터뷰, 배호 큐빅 대표 '준비된 데이터가 에이전트 성패 가른다'" width="1200" height="675" loading="lazy">
-    </a>
-    <div class="press-txt">
-      <span class="sec-k">배호 대표 인터뷰</span>
-      <h2 class="press-t">웨비나에서 다 못 한 이야기,<br>전자신문 인터뷰에서 이어집니다</h2>
-      <div class="acts">
-        <a class="ghost" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/" target="_blank" rel="noopener">인터뷰 요약 읽기 ↗</a>
-        <a class="ghost" href="https://www.etnews.com/20261113000069" target="_blank" rel="noopener">전자신문 원문 ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <details class="fold" id="deck" open>
-  <summary>Syntitan 소개서</summary>
-  <section class="deck" aria-label="Syntitan 소개서">
-    <div class="deck-head">
-      <div>
-        <span class="sec-k">웨비나에서 보신 Syntitan</span>
-        <h2 class="sec-t">AI-ready data platform, Syntitan</h2>
-        <p class="sec-p">특정 AI 업무에 필요한 데이터를 보완하고, 그 결과를 현업에 써도 될지 같은 기준으로 판단하도록 돕는 플랫폼입니다.</p>
-      </div>
+<section class="fu fu-s" id="deck" aria-labelledby="deck-t">
+<div class="wrap fu-two deck">
+  <div class="fu-txt" id="learn">
+    <img class="learn-logo" src="/ko/agent-ready-data-webinar-2026/follow-up/syntitan-logo.svg" alt="Syntitan">
+    <h2 class="fu-h3" id="deck-t">AI에 쓸 데이터를 준비하고,<br>결과가 업무 기준에 맞는지 확인합니다</h2>
+    <p>Syntitan은 특정 AI 업무에 필요한 데이터를 보완하고, 그 결과를 현업에 써도 될지 같은 기준으로 판단하도록 돕는 AI-ready data platform입니다.</p>
+    <div class="acts">
+      <a class="ghost" href="https://cubig.ai/ko/syntitan/" target="_blank" rel="noopener">자세히 알아보기 ↗</a>
       <a class="ghost" href="/ko/agent-ready-data-webinar-2026/follow-up/pdf/syntitan.pdf" download="CUBIG_Syntitan_소개서.pdf">소개서 PDF 받기</a>
     </div>
+  </div>
+  <div class="deck-v">
     <div class="viewer" id="viewer">
       <img id="slide" alt="">
       <button class="full" id="full" type="button">전체 화면</button>
@@ -550,16 +514,59 @@ main .fu p, :lang(ko) main .fu p { max-width: none; }
       <span class="progress" id="progress"></span>
     </div>
     <div class="thumbs" id="thumbs" aria-label="쪽 목록"></div>
-    <p class="fu-note">※ 화면 밀기, 아래 썸네일, PC 화살표 키로 슬라이드 이동</p>
-  </section>
-  </details>
+  </div>
 </div>
+</section>
+
+<section class="fu fu-s fu-white" aria-labelledby="more-t">
+<div class="wrap">
+  <h2 class="fu-h3" id="more-t">방송 뒤에 이어 보실 내용</h2>
+  <div class="press2">
+    <article id="interview">
+      <a class="press-img" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/" target="_blank" rel="noopener"><img src="/ko/agent-ready-data-webinar-2026/follow-up/interview-thumb.webp" alt="전자신문 인터뷰, 배호 큐빅 대표 '준비된 데이터가 에이전트 성패 가른다'" width="1200" height="675" loading="lazy"></a>
+      <span class="sec-k">전자신문 인터뷰 · 배호 대표</span>
+      <h3>방송에서 다 못 한 이야기</h3>
+      <p class="links"><a class="tlink" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/" target="_blank" rel="noopener">요약 읽기 ↗</a><a class="tlink" data-tk="etnews_interview" href="https://www.etnews.com/20261113000069" target="_blank" rel="noopener">전자신문 원문 ↗</a></p>
+    </article>
+    <article id="feature">
+      <a class="press-img" href="https://cubig.ai/ko/news/cubig-etnews-ai-agent-security/" target="_blank" rel="noopener"><img src="press-agent-security.webp" alt="전자신문 기획기사, AI 비서가 해킹되면 내 정보는 어디까지 노출될까, 큐빅이 제시한 에이전트 보안 해법" width="1200" height="675" loading="lazy"></a>
+      <span class="sec-k">전자신문 기획기사 · 2026. 12. 18</span>
+      <h3>원본은 기업 안에 두고, AI 에이전트에는 필요한 데이터만</h3>
+      <p class="links"><a class="tlink" href="https://cubig.ai/ko/news/cubig-etnews-ai-agent-security/" target="_blank" rel="noopener">요약 읽기 ↗</a><a class="tlink" data-tk="etnews_feature" href="https://www.etnews.com/20261218000322" target="_blank" rel="noopener">전자신문 원문 ↗</a></p>
+    </article>
+  </div>
+  <article class="check" id="check">
+    <button class="check-head" id="check-toggle" type="button" aria-expanded="false" aria-controls="check-body">
+      <strong class="check-t">아직 딱 떠오르는 업무가 없다면</strong>
+      <span class="check-s">팀에서 함께 이야기해 볼 질문 다섯 개를 준비했습니다.</span>
+      <span class="chev"><span id="chev-label">질문 보기</span><i aria-hidden="true">▾</i></span>
+    </button>
+    <div class="check-body" id="check-body" hidden>
+        <div id="check-text">
+          <p class="guide" style="margin-bottom:14px">AI를 처음 도입한다면 아래 예시를 참고해 ① 대신 도입하려는 업무를 적고, ②와 ③만 답해 보셔도 충분합니다. 이미 운영 중이라면 다섯 문항 모두 답해 보세요.</p>
+          <p class="example"><span class="eg-tag">이미 AI를 운영 중인 팀의 예시</span><br>최근 AI에 맡겼다가 사람이 다시 처리해야 했던 사례를 떠올려 보세요. 예를 들어 고객은 객실 두 개 중 하나만 취소해 달라고 했는데, 예약 시스템은 전체 취소만 가능했습니다. 이럴 때는 두 예약을 그대로 두고 담당자에게 요청을 넘겨야 합니다. AI가 ‘접수했습니다’라고 답했더라도 예약 상태와 실제 이관 기록을 각각 확인해야 처리가 끝났는지 알 수 있습니다. 이제 우리 팀 업무로 아래 질문에 답해 보세요.</p>
+                    <p class="fu-note" style="margin-top:10px">※ 이관 기록 : AI가 처리하지 못한 요청을 담당자에게 넘긴 기록</p>
+          <ol class="qs" style="margin-top:14px">
+            <li><span class="fu-n" aria-hidden="true">①</span><p><b>어떤 업무를 맡겼고, 사람이 어느 단계에서 다시 처리했나요?</b> 당시 요청과 AI의 답, 처리 결과를 한 사례만 적어 주세요.</p></li>
+            <li><span class="fu-n" aria-hidden="true">②</span><p><b>정확히 처리하려면 어떤 기준과 정보가 필요하고, 어떤 기록이 서로 연결돼 있어야 하나요?</b> 판단 근거가 되는 문서나 시스템은 어디에 있나요?</p></li>
+            <li><span class="fu-n" aria-hidden="true">③</span><p><b>어떤 자료를 누가 어디에서 쓰고, 그 자료는 언제 기준인가요?</b> 업무에 꼭 남겨야 할 정보는 무엇이고, 외부나 모델에 넘겨도 되는 범위는 어디까지인가요?</p></li>
+            <li><span class="fu-n" aria-hidden="true">④</span><p><b>데이터를 보완한 뒤, 결과가 나아졌는지 무엇으로 확인할 수 있나요?</b> 같은 요청의 전후 결과와 실제 처리 기록은 물론, 전에는 잘 처리되던 사례에서 새로 생긴 오류가 없는지도 봐 주세요.</p></li>
+            <li><span class="fu-n" aria-hidden="true">⑤</span><p><b>자료나 규정, 모델은 언제 바뀌나요?</b> 그대로 둘 기준과 사람이 확인해야 할 예외를 적어 주세요. 다시 처리하는 담당자와 걸린 시간(기존 <span class="blank">___</span>시간, 변경 후 <span class="blank">___</span>시간)도 함께 적어 두시면 좋습니다.</p></li>
+          </ol>
+          <p class="last" style="margin-top:18px"><b>마지막으로, 어디까지 자동으로 처리하고 어떤 경우에 사람이 확인할지 정해 보세요.</b> 실제 업무를 함께 검토해 보고 싶다면, 원본 파일을 보내기 전에 적용하려는 업무와 지금 막혀 있는 문제부터 알려 주세요.</p>
+        </div>
+      <div class="copyrow">
+        <button class="ghost" id="copy" type="button">질문 다섯 개 복사하기</button>
+        <a class="tlink" href="#request" data-tk="check_request">큐빅에 이야기 보내기 ↑</a>
+        <span class="copied" id="copied" aria-live="polite"></span>
+      </div>
+    </div>
+  </article>
 </div>
+</section>
 </main>
 
 <script>
-/* 검토 요청 폼 : HubSpot 폼을 만들면 FORM_ID에 넣는다. 비어 있으면 cubig.ai 문의 링크(위 fallback)가 보인다. */
-const FORM_ID = "";
 const $ = id => document.getElementById(id);
 
 // 점검 문안 펼치기
@@ -570,7 +577,6 @@ function setOpen(on) {
 }
 $("check-toggle").addEventListener("click", () => setOpen($("check-body").hidden));
 if (location.hash === "#check") setOpen(true);
-["to-check", "to-check2"].forEach(id => { const e = $(id); if (e) e.addEventListener("click", () => setOpen(true)); });
 
 
 async function copyText(text) {
@@ -582,12 +588,85 @@ async function copyText(text) {
   }
 }
 
-// 검토 요청에 적을 내용 복사
-$("copy-ask").addEventListener("click", async () => {
-  const text = "[토크아이티 웨비나] 우리 상황 검토 요청\n\n1. (AI 도입을 준비 중이라면) 데이터 정비 견적이나 준비 과정에서 막힌 부분 :\n\n2. (이미 AI를 운영 중이라면) 사람이 반복해서 확인하거나 다시 처리하는 업무 :\n";
-  const ok = await copyText(text);
-  $("copied-ask").textContent = ok ? "복사했습니다. 이제 2번을 눌러 문의 화면 맨 아래 메시지 칸에 붙여 넣어 주세요" : "복사가 막혀 있습니다. 위 내용을 직접 적어 주세요";
+// GA4 : 공통 ev-nav.js가 세지 않는 동작만 cta_click으로 보냄. 적은 내용은 보내지 않음
+function tk(id, loc) { if (typeof gtag === "function") gtag("event", "cta_click", { cta_id: "talkit_" + id, cta_location: loc || "talkit-follow-up" }); }
+const once = {};
+function tkOnce(id, loc) { if (!once[id]) { once[id] = 1; tk(id, loc); } }
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-tk]"); if (el) return tk(el.dataset.tk);
+  if (e.target.closest('.ev-sub a[href="#request"]')) tk("subbar_request");
 });
+
+/* 바로 보내기 : HubSpot 폼을 만들면 FORM_ID에 폼 번호를 넣는다. 비어 있거나 폼을 불러오지 못하면 메일로 보내기가 그대로 보인다 */
+const FORM_ID = "f6f65ade-fd8a-41f2-8014-1ffaa08de479";
+const askBox = () => document.querySelector("#hsform textarea") || $("ask-text");
+let scene = "";
+if (FORM_ID) {
+  const s = document.createElement("script");
+  s.src = "https://js-na2.hsforms.net/forms/embed/v2.js"; s.charset = "utf-8";
+  s.onload = () => hbspt.forms.create({
+    portalId: "244718287", formId: FORM_ID, region: "na2", target: "#hsform", css: "", locale: "ko",
+    translations: { ko: { required: "이 칸도 채워 주세요.", missingSelect: "선택해 주세요.", invalidEmail: "이메일 주소를 다시 확인해 주세요.", invalidEmailFormat: "이메일 주소를 다시 확인해 주세요." } },
+    onFormReady: () => {
+      const t = document.querySelector("#hsform textarea"); if (t) t.placeholder = $("ask-text").placeholder;
+      $("hsform").hidden = false; $("mailform").hidden = true;
+    },
+    onFormSubmitted: () => {
+      tk("request_sent" + (scene ? "_" + scene : ""));
+      setTimeout(() => $("request").scrollIntoView({ block: "center" }), 300); // 폼이 줄어들며 화면이 밀려도 감사 문구가 보이게
+    }
+  });
+  document.head.appendChild(s);
+}
+
+// 고른 이야기 → 검토 요청 칸
+document.querySelectorAll(".say").forEach(b => b.addEventListener("click", () => {
+  const box = askBox(), q = b.querySelector(".say-q").textContent.replace(/[“”]/g, "");
+  const quotes = [...document.querySelectorAll(".say-q")].map(x => x.textContent.replace(/[“”]/g, ""));
+  if (!box.value.trim() || quotes.includes(box.value.trim())) { box.value = q; box.dispatchEvent(new Event("input", { bubbles: true })); box.dispatchEvent(new Event("change", { bubbles: true })); }
+  scene = b.dataset.scene;
+  document.querySelectorAll(".say").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  tk("scene_" + scene);
+  // 메일이 아래에 놓이는 좁은 화면에서만 메일로 이동
+  if (matchMedia("(max-width: 960px)").matches) $("request").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}));
+$("request").addEventListener("input", e => { if (e.isTrusted) tkOnce("request_write"); });
+
+// 메일 창 열기 : 받는 곳, 제목, 적은 내용을 미리 채움(메일 주소가 너무 길면 열리지 않는 PC가 있어 130자까지)
+const MAIL = "contact@cubig.ai", SUBJECT = "[토크아이티 웨비나] 우리 상황 검토 요청";
+const mailBody = () => "지금 막혀 있는 업무 : " + $("ask-text").value.trim() + "\n\n회사 : " + $("ask-org").value.trim() + "\n성함 : " + $("ask-name").value.trim() + "\n";
+$("ask-go").addEventListener("click", () => {
+  $("ask-go").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(mailBody().replace(/\n/g, "\r\n"));
+  tk("request_mail" + (scene ? "_" + scene : ""));
+});
+$("ask-copy").addEventListener("click", async () => {
+  const ok = await copyText(SUBJECT + "\n\n" + mailBody());
+  $("copied-ask").textContent = ok ? "복사했습니다." : "복사가 막혀 있습니다. 적으신 내용을 직접 선택해 주시기 바랍니다.";
+  tk("request_copy" + (scene ? "_" + scene : ""));
+});
+
+// 사례 점 그림 : 화면에 들어오면 보완 뒤 늘어난 점이 나타남
+if ("IntersectionObserver" in window) {
+  const p = $("ppl"); p.classList.add("wait");
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => p.classList.remove("wait"), 500); o.disconnect(); } }), { threshold: .4 }).observe(p);
+}
+
+// 질문, 점검표, 영상, 소개서 : 한 번 방문에 항목마다 한 번
+document.querySelectorAll("[data-faq] > summary").forEach(x => x.addEventListener("click", () => { if (!x.parentNode.open) tkOnce("faq_" + x.parentNode.dataset.faq); }));
+$("check-toggle").addEventListener("click", () => tkOnce("check_open"));
+$("copy").addEventListener("click", () => tk("check_copy"));
+$("demo-video").addEventListener("play", () => tkOnce("video_play"));
+$("demo-video").addEventListener("ended", () => tkOnce("video_end"));
+["prev", "next", "thumbs", "full"].forEach(id => $(id).addEventListener("click", () => tkOnce("deck_browse")));
+
+// 어느 칸까지 보셨는지 : 칸이 화면 가운데에 들어오면 한 번
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    if (typeof gtag === "function") gtag("event", "section_view", { section_id: "talkit_" + e.target.id });
+  }), { rootMargin: "-45% 0px -45% 0px" });
+  ["why", "scenes", "request", "try", "demo-video", "faq", "deck", "interview", "feature", "check"].forEach(id => { const e = $(id); if (e) io.observe(e); });
+}
 
 // 문안 복사
 $("copy").addEventListener("click", async () => {
@@ -599,19 +678,6 @@ $("copy").addEventListener("click", async () => {
   const ok = await copyText(text);
   $("copied").textContent = ok ? "복사했습니다. 팀 메신저나 문서에 붙여 넣으시면 됩니다" : "복사가 막혀 있습니다. 문안을 길게 눌러 선택해 주세요";
 });
-
-// HubSpot 폼(있을 때만)
-if (FORM_ID) {
-  const s = document.createElement("script");
-  s.src = "https://js-na2.hsforms.net/forms/embed/v2.js"; s.charset = "utf-8";
-  s.onload = () => {
-    try {
-      hbspt.forms.create({ portalId: "244718287", formId: FORM_ID, region: "na2", target: "#hsform", css: "" });
-      $("request-fallback").hidden = true; $("request-note").hidden = true; $("ask").hidden = true;
-    } catch (e) {}
-  };
-  document.head.appendChild(s);
-}
 
 // Syntitan 소개서 뷰어
 const DECK = { id: "syntitan", name: "Syntitan", pages: 9 };
@@ -663,6 +729,9 @@ go(1);
 /* v3.2 이 페이지는 한국어판만 있음: 공홈 머리글의 English 링크를 웨비나 영어 상세 페이지로 (공용 cubig-site.js는 같은 경로 짝으로 이어서 404가 남) */
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-cubig-lang="en"]').forEach(function (a) { a.href = '/talkit-premium-webinar-2026/'; });
+  // 고정 띠의 이름은 첫 화면 제목 대신 행사 이름으로
+  var mo = new MutationObserver(function () { var t = document.querySelector('.ev-sub__t'); if (t) { mo.disconnect(); t.textContent = '토크아이티 프리미엄 웨비나'; } });
+  mo.observe(document.body, { childList: true, subtree: true });
 });
 </script>
 <script>
